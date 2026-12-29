@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Ruang Beban Gym — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=archivo:400,500,600,800,900|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: Archivo, 'Segoe UI', sans-serif; --brand: #0e4bd0; --brand-dark: #0a3aa5; --accent: #0e4bd0; --accent-dark: #0a3aa5; --ink: #111417; --muted: #5b636b; --line: #d5d9dd; --soft: #eceff2; --radius: 0; --footer: #111417; }
+        .dh-logo { font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; }
+        .hero { position: relative; min-height: 680px; background: #0b0d0f; color: #fff; }
+        .hero > img { position: absolute; inset: 0; object-position: 50% 40%; }
+        .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 10, 12, .8), rgba(8, 10, 12, .2)); }
+        .hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 680px; padding: 60px 0; }
+        .hero h1 { max-width: 860px; font-size: clamp(50px, 8.4vw, 118px); font-weight: 900; line-height: .9; letter-spacing: -.055em; }
+        .hero p { max-width: 470px; margin: 24px 0 28px; font-size: 20px; }
+        .big { font-size: clamp(34px, 4.6vw, 60px); font-weight: 900; line-height: 1; letter-spacing: -.045em; }
+        .timetable { display: grid; grid-template-columns: 1fr 1.8fr; gap: 60px; }
+        .timetable .choice { margin-top: 24px; }
+        .slot { display: grid; grid-template-columns: 96px 1fr auto auto; gap: 20px; align-items: center; padding: 20px 0; border-top: 2px solid var(--ink); }
+        .slot b { font-size: 24px; font-weight: 800; }
+        .slot h3 { font-size: 21px; font-weight: 800; }
+        .plans { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); }
+        .plans article { display: flex; flex-direction: column; padding: 32px; background: #fff; }
+        .plans article + article { border-left: 2px solid var(--ink); }
+        .plans h3 { font-size: 23px; font-weight: 800; }
+        .plans strong { margin: 12px 0 16px; font-size: 38px; font-weight: 900; letter-spacing: -.045em; }
+        .plans li { padding: 5px 0; color: var(--muted); }
+        .plans .btn { margin-top: auto; }
+        .plans ul { margin-bottom: 26px; }
+        .coach { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: #fff; }
+        .coach img { min-height: 520px; }
+        .coach > div { align-self: center; padding: 56px 9%; }
+        .coach h2 { font-size: clamp(32px, 3.600vw, 50px); }
+        .coach p { margin: 18px 0 24px; color: #c6ccd2; font-size: 18px; }
+        @media (min-width: 901px) and (max-width: 1320px) { .plans article { padding: 26px 22px; } .plans strong { font-size: 27px; } }
+        @media (max-width: 900px) { .timetable, .plans, .coach { grid-template-columns: minmax(0, 1fr); gap: 26px; } .plans, .coach { gap: 0; } .plans article + article { border: 0; border-top: 2px solid var(--ink); } .coach img { min-height: 0; height: 320px; } .hero, .hero .wrap { min-height: 580px; } }
+        @media (max-width: 560px) { .plans article { padding: 26px 22px; } .plans strong { font-size: clamp(24px, 8.2vw, 32px); } .slot { grid-template-columns: 74px 1fr; gap: 4px 14px; } .slot > :nth-child(n+3) { grid-column: 2; justify-self: start; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Ruang%20Beban."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">Ruang Beban</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#jadwal">Jadwal kelas</a>
+                            <a href="#paket">Keanggotaan</a>
+                            <a href="#pelatih">Pelatih</a>
+                    </nav>
+                    <a href="#paket" class="btn btn-accent dh-cta">Coba gratis</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><img class="fit" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100" srcset="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=550 950w, https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Orang bersiap mengangkat barbel" width="1900" height="1100" >
+<div class="wrap"><h1>Angkat lebih berat bulan depan.</h1><p>Gym khusus latihan beban di Tangerang. Kelas kecil, program tertulis, dan pelatih yang melihat gerakan Anda.</p><div class="actions"><a href="#paket" class="btn">Coba 3 hari gratis</a><a href="#jadwal" class="btn btn-ghost">Lihat jadwal</a></div></div></section>
+        <section class="section" id="jadwal"><div class="wrap timetable"><div><h2 class="big">Jadwal kelas</h2><div class="choice" id="day"><button type="button" aria-pressed="true" data-day="Senin">Senin</button><button type="button" aria-pressed="false" data-day="Rabu">Rabu</button><button type="button" aria-pressed="false" data-day="Jumat">Jumat</button><button type="button" aria-pressed="false" data-day="Sabtu">Sabtu</button></div></div><div><div data-slots="Senin" ><article class="slot"><b>06.00</b><div><h3>Dasar barbel</h3><span class="muted">Pemula</span></div><span class="muted">Sisa 4</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Dasar barbel 06.00 siap dipesan." >Pesan</button></article><article class="slot"><b>18.00</b><div><h3>Kondisi fisik</h3><span class="muted">Semua tingkat</span></div><span class="muted">Sisa 9</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Kondisi fisik 18.00 siap dipesan." >Pesan</button></article><article class="slot"><b>19.30</b><div><h3>Angkat berat</h3><span class="muted">Lanjutan</span></div><span class="muted">Sisa 2</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Angkat berat 19.30 siap dipesan." >Pesan</button></article></div><div data-slots="Rabu"  hidden ><article class="slot"><b>06.00</b><div><h3>Mobilitas</h3><span class="muted">Semua tingkat</span></div><span class="muted">Sisa 11</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Mobilitas 06.00 siap dipesan." >Pesan</button></article><article class="slot"><b>18.00</b><div><h3>Dasar barbel</h3><span class="muted">Pemula</span></div><span class="muted">Penuh</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Dasar barbel 18.00 siap dipesan." disabled>Penuh</button></article><article class="slot"><b>19.30</b><div><h3>Kondisi fisik</h3><span class="muted">Semua tingkat</span></div><span class="muted">Sisa 6</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Kondisi fisik 19.30 siap dipesan." >Pesan</button></article></div><div data-slots="Jumat"  hidden ><article class="slot"><b>06.00</b><div><h3>Kondisi fisik</h3><span class="muted">Semua tingkat</span></div><span class="muted">Sisa 8</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Kondisi fisik 06.00 siap dipesan." >Pesan</button></article><article class="slot"><b>18.30</b><div><h3>Angkat berat</h3><span class="muted">Lanjutan</span></div><span class="muted">Sisa 5</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Angkat berat 18.30 siap dipesan." >Pesan</button></article></div><div data-slots="Sabtu"  hidden ><article class="slot"><b>07.30</b><div><h3>Kelas bersama</h3><span class="muted">Semua tingkat</span></div><span class="muted">Sisa 14</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Kelas bersama 07.30 siap dipesan." >Pesan</button></article><article class="slot"><b>09.00</b><div><h3>Dasar barbel</h3><span class="muted">Pemula</span></div><span class="muted">Sisa 3</span><button type="button" class="btn btn-outline" data-demo-action="Tempat di kelas Dasar barbel 09.00 siap dipesan." >Pesan</button></article></div></div></div></section>
+        <section class="section soft" id="paket"><div class="wrap"><div class="head"><h2 class="big">Keanggotaan</h2><div class="choice" id="period"><button type="button" aria-pressed="true" data-months="1">Bulanan</button><button type="button" aria-pressed="false" data-months="12">Tahunan, hemat 2 bulan</button></div></div><div class="plans"><article><h3>Mandiri</h3><strong data-price="350000"></strong><ul><li>Akses alat setiap hari</li><li>Loker harian</li></ul><button type="button" class="btn btn-outline" data-demo-action="Pendaftaran Mandiri siap dikirim.">Pilih Mandiri</button></article><article><h3>Kelas</h3><strong data-price="550000"></strong><ul><li>Semua yang ada di Mandiri</li><li>12 kelas per bulan</li><li>Program latihan tertulis</li></ul><button type="button" class="btn" data-demo-action="Pendaftaran Kelas siap dikirim.">Pilih Kelas</button></article><article><h3>Pendampingan</h3><strong data-price="1400000"></strong><ul><li>Semua yang ada di Kelas</li><li>4 sesi privat per bulan</li><li>Evaluasi gerakan lewat video</li></ul><button type="button" class="btn btn-outline" data-demo-action="Pendaftaran Pendampingan siap dikirim.">Pilih Pendampingan</button></article></div></div></section>
+        <section class="coach" id="pelatih"><img class="fit" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=860" srcset="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&amp;fit=crop&amp;q=75&amp;w=550&amp;h=430 550w, https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=860 1100w" sizes="(max-width: 700px) 100vw, 1100px" alt="Pelatih memperbaiki posisi peserta saat latihan" width="1100" height="860"  loading="lazy" >
+<div><h2 class="big">Gerakan dulu, beban belakangan</h2><p>Minggu pertama dipakai untuk belajar jongkok, angkat, dan dorong dengan benar. Beban baru ditambah setelah pelatih setuju.</p><button type="button" class="btn btn-white" data-demo-action="Jadwal sesi percobaan siap dikirim.">Atur sesi percobaan</button></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Ruang Beban</h3><p>Jalan Contoh Niaga No. 88, Tangerang</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#jadwal">Jadwal kelas</a></li><li><a href="#paket">Keanggotaan</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Senin–Jumat 05.30–22.00</li><li>Akhir pekan 07.00–18.00</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(021) 555 0188</li><li>halo@ruangbeban.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Ruang Beban</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        demoChoice('day', (data) => document.querySelectorAll('[data-slots]').forEach((list) => list.hidden = list.dataset.slots !== data.day));
+
+        function renderPrices(months) {
+            document.querySelectorAll('[data-price]').forEach((price) => price.textContent = demoRupiah(price.dataset.price * (months === 12 ? 10 : 1)) + (months === 12 ? '/thn' : '/bln'));
+        }
+
+        demoChoice('period', (data) => renderPrices(Number(data.months)));
+        renderPrices(1);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Bilas Laundry Antar Jemput — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=rubik:400,500,600,700|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: Rubik, 'Segoe UI', sans-serif; --brand: #0b61d8; --brand-dark: #084bab; --accent: #ffd43a; --accent-dark: #f2c211; --on-accent: #14233a; --ink: #14233a; --muted: #586579; --line: #d4deec; --soft: #e8f1fd; --radius: 10px; --footer: #0c2c5a; }
+        .dh-logo { color: var(--brand); font-size: 29px; letter-spacing: -.05em; }
+        .hero { background: var(--brand); color: #fff; }
+        .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; padding: 64px 0; }
+        .hero h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -.04em; }
+        .hero p { max-width: 460px; margin: 18px 0; font-size: 19px; }
+        .hero img { width: 100%; height: 430px; object-fit: cover; border-radius: 14px; }
+        .order { display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; }
+        .order > div { padding: 36px; }
+        .order .label { margin: 24px 0 10px; font-weight: 600; }
+        .order input[type="range"] { width: 100%; height: 32px; accent-color: var(--brand); }
+        .order .total { display: flex; flex-direction: column; justify-content: space-between; background: var(--accent); }
+        .total strong { display: block; font-size: 46px; line-height: 1.1; letter-spacing: -.04em; }
+        .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 0 70px; }
+        .prices li { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--line); }
+        .prices b { font-weight: 600; }
+        .way { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+        .way img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; }
+        .way h3 { margin: 16px 0 4px; font-size: 21px; }
+        @media (max-width: 900px) { .hero .wrap, .order, .prices, .way { grid-template-columns: 1fr; } .hero .wrap { gap: 26px; padding: 40px 0; } .hero img { height: 270px; } .order > div { padding: 24px; } .total { gap: 20px; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Bilas."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">bilas</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#hitung">Hitung biaya</a>
+                            <a href="#harga">Harga</a>
+                            <a href="#cara">Cara kerja</a>
+                    </nav>
+                    <a href="#hitung" class="btn btn-accent dh-cta">Jemput cucian</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><div class="wrap"><div><h1>Cucian dijemput, besok sudah rapi</h1><p>Laundry kiloan antar jemput di Malang. Satu mesin untuk satu pelanggan, tidak pernah dicampur.</p><a href="#hitung" class="btn btn-accent">Hitung dan pesan jemput</a></div><img  src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=720" srcset="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=450&amp;h=360 450w, https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=720 900w" sizes="(max-width: 700px) 100vw, 900px" alt="Tumpukan pakaian bersih yang sudah dilipat" width="900" height="720" >
+</div></section>
+        <section class="section" id="hitung"><div class="wrap order"><div><h2>Berapa cucian Anda?</h2><p class="label">Layanan</p><div class="choice" id="service"><button type="button" aria-pressed="true" data-price="7000" data-time="2 hari">Cuci lipat</button><button type="button" aria-pressed="false" data-price="9500" data-time="2 hari">Cuci setrika</button><button type="button" aria-pressed="false" data-price="15000" data-time="8 jam">Kilat 8 jam</button></div><p class="label"><label for="weight">Berat: <span id="weightText"></span></label></p><input type="range" id="weight" min="3" max="20" value="6"><p class="muted">Tujuh kilogram kira-kira pakaian dua orang selama seminggu.</p></div><div class="total" aria-live="polite"><div><p>Perkiraan biaya</p><strong id="total"></strong><p id="ready"></p></div><button type="button" class="btn" data-demo-action="Permintaan jemput siap dikirim.">Jemput cucian saya</button></div></div></section>
+        <section class="section soft" id="harga"><div class="wrap"><div class="head"><h2>Harga satuan</h2></div><ul class="prices"><li>Selimut<b>Rp25.000</b></li><li>Bed cover besar<b>Rp40.000</b></li><li>Jas atau blazer<b>Rp35.000</b></li><li>Gaun<b>Rp45.000</b></li><li>Sepatu<b>Rp35.000</b></li><li>Boneka besar<b>Rp30.000</b></li><li>Karpet, per m²<b>Rp18.000</b></li><li>Gorden, per kg<b>Rp14.000</b></li></ul></div></section>
+        <section class="section" id="cara"><div class="wrap"><div class="head"><h2>Dari pintu ke pintu</h2></div><div class="way"><article><img  src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480" srcset="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&amp;fit=crop&amp;q=75&amp;w=350&amp;h=240 350w, https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480 700w" sizes="(max-width: 700px) 100vw, 700px" alt="Keranjang berisi pakaian" width="700" height="480"  loading="lazy" >
+<h3>Dijemput</h3><p class="muted">Kurir menimbang di depan Anda dan memberi nota.</p></article><article><img  src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480" srcset="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&amp;fit=crop&amp;q=75&amp;w=350&amp;h=240 350w, https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480 700w" sizes="(max-width: 700px) 100vw, 700px" alt="Deretan mesin cuci" width="700" height="480"  loading="lazy" >
+<h3>Dicuci terpisah</h3><p class="muted">Deterjen bisa dipilih, termasuk yang tanpa pewangi.</p></article><article><img  src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480" srcset="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=350&amp;h=240 350w, https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=480 700w" sizes="(max-width: 700px) 100vw, 700px" alt="Pakaian terlipat rapi" width="700" height="480"  loading="lazy" >
+<h3>Diantar</h3><p class="muted">Bayar setelah cucian diterima, tunai atau QRIS.</p></article></div></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Bilas Laundry</h3><p>Jalan Contoh Kampus No. 14, Malang</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#hitung">Hitung biaya</a></li><li><a href="#harga">Harga satuan</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Setiap hari 07.00–21.00</li><li>Jemput terakhir 19.00</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(0341) 555 0155</li><li>halo@bilas.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Bilas Laundry</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const weight = document.getElementById('weight');
+        let service = { price: 7000, time: '2 hari' };
+
+        function calculate() {
+            document.getElementById('weightText').textContent = `${weight.value} kg`;
+            document.getElementById('total').textContent = demoRupiah(service.price * weight.value);
+            document.getElementById('ready').textContent = `Selesai dalam ${service.time}, antar jemput gratis`;
+        }
+
+        weight.addEventListener('input', calculate);
+        demoChoice('service', function (data) {
+            service = data;
+            calculate();
+        });
+        calculate();
+    </script>
+
+</body>
+</html>

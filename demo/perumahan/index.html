@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Lembah Teduh Residence — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=lora:500,600|nunito-sans:400,600,700|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: 'Nunito Sans', 'Segoe UI', sans-serif; --head: Lora, Georgia, serif; --brand: #3a4a3f; --brand-dark: #2a372e; --accent: #a8642a; --accent-dark: #8d511f; --ink: #252a26; --muted: #646b65; --line: #dadfda; --soft: #f2f4f1; --radius: 3px; --footer: #2a372e; }
+        h1, h2, h3 { font-weight: 600; letter-spacing: -.015em; }
+        .hero { padding: 58px 0 0; }
+        .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: end; margin-bottom: 38px; }
+        .hero h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.07; }
+        .hero p { margin-bottom: 18px; color: var(--muted); font-size: 18px; }
+        .hero > img { width: 100%; height: 560px; object-fit: cover; }
+        .near { display: grid; grid-template-columns: repeat(4, 1fr); padding: 28px 0; border-bottom: 1px solid var(--line); }
+        .near b { display: block; font: 600 25px var(--head); }
+        .near span { color: var(--muted); }
+        .unit { display: grid; grid-template-columns: 1.5fr 1fr; margin-bottom: 30px; border: 1px solid var(--line); }
+        .unit:nth-of-type(even) { grid-template-columns: 1fr 1.5fr; }
+        .unit:nth-of-type(even) img { order: 2; }
+        .unit img { width: 100%; height: 390px; object-fit: cover; }
+        .unit > div { display: flex; flex-direction: column; justify-content: center; padding: 36px 40px; }
+        .unit h3 { font-size: 30px; }
+        .unit strong { margin: 16px 0 2px; font-size: 25px; }
+        .unit .left { margin-bottom: 20px; color: #8d511f; font-weight: 700; }
+        .loan { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: center; }
+        .loan h2 { font-size: clamp(28px, 3.4vw, 40px); }
+        .loan > div:first-child p { margin: 14px 0 26px; color: var(--muted); }
+        .loan form { display: grid; gap: 22px; padding: 34px; border: 1px solid var(--line); background: #fff; }
+        .loan input[type="range"] { height: 30px; min-height: 0; padding: 0; border: 0; accent-color: var(--accent); }
+        .loan label { display: flex; justify-content: space-between; }
+        .loan .sum { padding-top: 20px; border-top: 1px solid var(--line); }
+        .loan .sum strong { font: 600 32px var(--head); }
+        @media (max-width: 900px) { .hero .wrap, .unit, .unit:nth-of-type(even), .loan { grid-template-columns: 1fr; gap: 22px; } .unit { gap: 0; } .unit:nth-of-type(even) img { order: 0; } .unit img { height: 260px; } .unit > div { padding: 26px; } .hero > img { height: 340px; } .near { grid-template-columns: 1fr 1fr; gap: 20px; } .loan form { padding: 24px; } }
+        @media (max-width: 480px) { .loan .sum { flex-direction: column; gap: 2px; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Lembah%20Teduh."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">Lembah Teduh</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#tipe">Tipe rumah</a>
+                            <a href="#kpr">Simulasi KPR</a>
+                            <a href="#kontak">Lokasi</a>
+                    </nav>
+                    <a href="#kpr" class="btn btn-accent dh-cta">Jadwalkan survei</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><div class="wrap"><h1>Empat puluh dua rumah di lereng yang masih rindang</h1><div><p>Perumahan kecil di Bogor dengan satu gerbang, jalan 8 meter, dan pohon lama yang tidak ditebang.</p><div class="actions"><a href="#tipe" class="btn">Lihat tipe rumah</a><a href="#kpr" class="btn btn-outline">Hitung cicilan</a></div></div></div><img  src="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=900" srcset="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=450 950w, https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=900 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Rumah modern dengan halaman hijau dan kolam" width="1900" height="900" >
+</section>
+        <div class="wrap near"><div><b>7 menit</b><span>ke gerbang tol</span></div><div><b>12 menit</b><span>ke stasiun KRL</span></div><div><b>5 menit</b><span>ke sekolah dan pasar</span></div><div><b>SHM</b><span>sertifikat per kavling</span></div></div>
+        <section class="section" id="tipe"><div class="wrap"><div class="head"><div><h2>Tipe rumah</h2><p>Siap huni dalam delapan bulan sejak akad. Denah bisa disesuaikan sebelum pondasi.</p></div></div>
+            <article class="unit"><img  src="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620" srcset="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=310 500w, https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Tipe Rasamala" width="1000" height="620"  loading="lazy" >
+<div><h3>Tipe Rasamala</h3><p class="muted">LB 78 / LT 105<br>3 kamar, 2 kamar mandi</p><strong>Rp985.000.000</strong><p class="left">Tersisa 6 unit</p><button type="button" class="btn btn-outline" data-unit="985000000">Hitung cicilan tipe ini</button></div></article><article class="unit"><img  src="https://images.unsplash.com/photo-1627141234469-24711efb373c?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620" srcset="https://images.unsplash.com/photo-1627141234469-24711efb373c?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=310 500w, https://images.unsplash.com/photo-1627141234469-24711efb373c?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Tipe Puspa" width="1000" height="620"  loading="lazy" >
+<div><h3>Tipe Puspa</h3><p class="muted">LB 110 / LT 128<br>4 kamar, 3 kamar mandi</p><strong>Rp1.450.000.000</strong><p class="left">Tersisa 3 unit</p><button type="button" class="btn btn-outline" data-unit="1450000000">Hitung cicilan tipe ini</button></div></article><article class="unit"><img  src="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620" srcset="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=310 500w, https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=620 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Tipe Saninten" width="1000" height="620"  loading="lazy" >
+<div><h3>Tipe Saninten</h3><p class="muted">LB 165 / LT 200<br>4 kamar, 4 kamar mandi</p><strong>Rp2.380.000.000</strong><p class="left">Tersisa 2 unit</p><button type="button" class="btn btn-outline" data-unit="2380000000">Hitung cicilan tipe ini</button></div></article>        </div></section>
+        <section class="section soft" id="kpr"><div class="wrap loan"><div><h2>Simulasi KPR</h2><p>Perkiraan cicilan tetap dengan bunga 8% per tahun. Angka akhir mengikuti persetujuan bank.</p><button type="button" class="btn btn-accent" data-demo-action="Jadwal survei lokasi siap dikirim.">Jadwalkan survei lokasi</button></div><form><div class="field"><label for="unit" style="display: block">Tipe rumah</label><select id="unit"><option value="985000000">Tipe Rasamala</option><option value="1450000000">Tipe Puspa</option><option value="2380000000">Tipe Saninten</option></select></div><div class="field"><label for="down"><span>Uang muka</span><span id="downText"></span></label><input type="range" id="down" min="10" max="50" step="5" value="20"></div><div class="field"><label for="years"><span>Jangka waktu</span><span id="yearsText"></span></label><input type="range" id="years" min="5" max="25" step="5" value="15"></div><p class="sum" aria-live="polite"><span>Cicilan per bulan</span><strong id="monthly"></strong></p></form></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Lembah Teduh Residence</h3><p>Jalan Contoh Lereng No. 1, Bogor</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#tipe">Tipe rumah</a></li><li><a href="#kpr">Simulasi KPR</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Kantor pemasaran</li><li>Setiap hari 09.00–17.00</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(0251) 555 0119</li><li>info@lembahteduh.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Lembah Teduh Residence</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const loan = ['unit', 'down', 'years'].map((id) => document.getElementById(id));
+
+        function calculate() {
+            const [price, down, years] = loan.map((field) => Number(field.value));
+            const principal = price * (1 - down / 100);
+            const rate = .08 / 12;
+            document.getElementById('downText').textContent = `${down}% (${demoRupiah(price * down / 100)})`;
+            document.getElementById('yearsText').textContent = `${years} tahun`;
+            document.getElementById('monthly').textContent = demoRupiah(principal * rate / (1 - (1 + rate) ** (-years * 12)));
+        }
+
+        loan.forEach((field) => field.addEventListener('input', calculate));
+        document.querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', function () {
+            loan[0].value = button.dataset.unit;
+            calculate();
+            document.getElementById('kpr').scrollIntoView();
+        }));
+        calculate();
+    </script>
+
+</body>
+</html>

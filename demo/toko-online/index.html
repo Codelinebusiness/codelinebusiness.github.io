@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Lungsin — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=jost:400,500,600|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+            :root { --font: Jost, 'Segoe UI', sans-serif; --brand: #23344f; --brand-dark: #17243a; --accent: #23344f; --accent-dark: #17243a; --ink: #20242a; --muted: #6a7078; --line: #dfe1e4; --soft: #f1f2f4; --radius: 0; --footer: #1b2738; }
+            body { font-size: 17px; }
+            h1, h2, h3 { font-weight: 500; }
+
+            .promo { padding: 9px 5%; background: var(--brand); color: #fff; font-size: 15px; text-align: center; }
+            .site-top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+            .site-top .wrap { display: flex; align-items: center; gap: 34px; min-height: 78px; }
+            .logo { font-size: 29px; font-weight: 500; letter-spacing: .02em; }
+            .nav { display: flex; gap: 26px; margin-right: auto; }
+            .nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+            .search { display: flex; align-items: center; gap: 9px; width: 230px; padding: 0 12px; border: 1px solid #aab0b8; }
+            .search input { width: 100%; min-height: 42px; border: 0; background: none; outline: 0; }
+            .search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+            .cart-button { display: flex; align-items: center; gap: 8px; min-height: 46px; border: 0; background: none; font-weight: 500; }
+            .cart-button:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+            .banner { display: grid; grid-template-columns: 1.35fr 1fr; }
+            .banner img { width: 100%; height: 560px; object-fit: cover; }
+            .banner div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px max(5vw, calc((100vw - 1180px) / 2)) 48px 60px; background: var(--soft); }
+            .banner h1 { font-size: clamp(34px, 3.900vw, 52px); line-height: 1.12; }
+            .banner p { margin: 16px 0 26px; color: var(--muted); font-size: 19px; }
+
+            .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; margin-bottom: 26px; }
+            .filters { display: flex; flex-wrap: wrap; gap: 24px; }
+            .filters button { min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); }
+            .filters button:hover { color: var(--ink); }
+            .filters button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+            .sort { display: flex; align-items: center; gap: 10px; }
+            .sort select { min-height: 44px; padding: 0 10px; border: 1px solid #aab0b8; background: #fff; }
+            .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 22px; }
+            .product { display: flex; flex-direction: column; }
+            .product img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+            .product h3 { margin-top: 14px; font-size: 19px; }
+            .product p { color: var(--muted); font-size: 16px; }
+            .product strong { display: block; margin: 4px 0 14px; font-weight: 600; }
+            .product .btn { width: 100%; margin-top: auto; }
+
+            .promise { border-block: 1px solid var(--line); }
+            .promise ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+            .promise li { display: flex; gap: 14px; padding: 28px 26px; border-left: 1px solid var(--line); }
+            .promise li:first-child { padding-left: 0; border: 0; }
+            .promise strong { display: block; font-weight: 600; }
+            .promise span { color: var(--muted); }
+
+            .maker { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
+            .maker h2 { font-size: clamp(29px, 3.400vw, 42px); }
+            .maker p { margin-top: 16px; color: var(--muted); }
+            .maker img { width: 100%; }
+
+            dialog { width: min(440px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 26px; border: 0; }
+            dialog::backdrop { background: rgba(20, 28, 40, .5); }
+            .cart-head, .total { display: flex; justify-content: space-between; align-items: center; }
+            .close { display: grid; place-items: center; width: 46px; height: 46px; border: 0; background: none; }
+            .close:hover { background: var(--soft); }
+            #lines { margin: 14px 0; }
+            .line { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+            .line img { width: 74px; height: 88px; object-fit: cover; }
+            .line p { color: var(--muted); }
+            .quantity { display: flex; align-items: center; gap: 10px; }
+            .quantity button { width: 38px; height: 38px; border: 1px solid #aab0b8; background: #fff; }
+            .quantity button:hover { border-color: var(--ink); }
+            .total { margin: 18px 0; font-size: 20px; font-weight: 600; }
+            dialog .btn { width: 100%; }
+            #notice { margin-top: 12px; }
+
+            @media (max-width: 960px) {
+                .site-top .wrap { gap: 14px; }
+                .logo { margin-right: auto; }
+                .search { display: none; }
+                .menu-button { order: 5; }
+                .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px 5% 18px; border-bottom: 1px solid var(--line); background: #fff; }
+                .nav.open { display: flex; }
+                .nav a { padding: 12px 0; }
+                .products { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+                .banner, .maker { grid-template-columns: 1fr; gap: 0; }
+                .maker { gap: 30px; }
+                .banner img { height: 340px; }
+                .banner div { padding: 36px 5%; }
+                .promise ul { grid-template-columns: 1fr; }
+                .promise li { padding: 18px 0; border: 0; }
+            }
+
+            @media (max-width: 480px) { .product .btn { padding-inline: 8px; } .product h3 { font-size: 17px; } .product p { font-size: 15px; } }
+        </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Lungsin."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<p class="promo">Gratis ongkir se-Jawa untuk belanja di atas Rp300.000</p>
+    <header class="site-top"><div class="wrap">
+        <a href="#beranda" class="logo">lungsin</a>
+        <nav class="nav" id="menu" aria-label="Menu utama"><a href="#katalog">Belanja</a><a href="#perajin">Perajin</a><a href="#kontak">Kontak</a></nav>
+        <label class="search"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+<input type="search" id="search" placeholder="Cari tas" aria-label="Cari tas"></label>
+        <button type="button" class="cart-button" id="openCart"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1"/></svg>
+<span>Keranjang (<span id="count">0</span>)</span></button>
+        <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div></header>
+
+    <main>
+        <section class="banner" id="beranda"><img  src="https://images.unsplash.com/photo-1772411535408-46380779fde3?auto=format&amp;fit=crop&amp;q=75&amp;w=1200&amp;h=800" srcset="https://images.unsplash.com/photo-1772411535408-46380779fde3?auto=format&amp;fit=crop&amp;q=75&amp;w=600&amp;h=400 600w, https://images.unsplash.com/photo-1772411535408-46380779fde3?auto=format&amp;fit=crop&amp;q=75&amp;w=1200&amp;h=800 1200w" sizes="(max-width: 700px) 100vw, 1200px" alt="Tas anyaman tergantung di dinding biru" width="1200" height="800" >
+<div><h1>Tas anyaman buatan tangan, dibuat dalam jumlah kecil</h1><p>Koleksi baru dari delapan perajin di Yogyakarta dan Lombok.</p><a href="#katalog" class="btn">Belanja koleksi baru</a></div></section>
+
+        <section class="section" id="katalog"><div class="wrap">
+            <div class="toolbar">
+                <div class="filters" id="filters" role="group" aria-label="Jenis tas"><button type="button" aria-pressed="true" data-type="">Semua</button><button type="button" aria-pressed="false" data-type="Tote">Tote</button><button type="button" aria-pressed="false" data-type="Keranjang">Keranjang</button><button type="button" aria-pressed="false" data-type="Selempang">Selempang</button></div>
+                <label class="sort">Urutkan<select id="sort"><option value="id">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></label>
+            </div>
+            <div class="products" id="products">
+                                    <article class="product" data-id="1"><img  src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Tote Anyam Sagara" width="560" height="700"  loading="lazy" >
+<h3>Tote Anyam Sagara</h3><p>Kulit sapi, rantai lepas-pasang</p><strong>Rp689.000</strong><button type="button" class="btn btn-outline" data-add="1" aria-label="Tambah Tote Anyam Sagara ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="2"><img  src="https://images.unsplash.com/photo-1763056531605-4e75d78e5016?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1763056531605-4e75d78e5016?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1763056531605-4e75d78e5016?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Keranjang Pesisir" width="560" height="700"  loading="lazy" >
+<h3>Keranjang Pesisir</h3><p>Serat palem dua warna</p><strong>Rp245.000</strong><button type="button" class="btn btn-outline" data-add="2" aria-label="Tambah Keranjang Pesisir ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="3"><img  src="https://images.unsplash.com/photo-1524679813234-66a389fe1a42?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1524679813234-66a389fe1a42?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1524679813234-66a389fe1a42?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Keranjang Pasar Besar" width="560" height="700"  loading="lazy" >
+<h3>Keranjang Pasar Besar</h3><p>Bambu halus, gagang kulit</p><strong>Rp279.000</strong><button type="button" class="btn btn-outline" data-add="3" aria-label="Tambah Keranjang Pasar Besar ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="4"><img  src="https://images.unsplash.com/photo-1771237873540-4e4f4d5b0def?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1771237873540-4e4f4d5b0def?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1771237873540-4e4f4d5b0def?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Selempang Bundar" width="560" height="700"  loading="lazy" >
+<h3>Selempang Bundar</h3><p>Rotan pilin, tali kulit</p><strong>Rp225.000</strong><button type="button" class="btn btn-outline" data-add="4" aria-label="Tambah Selempang Bundar ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="5"><img  src="https://images.unsplash.com/photo-1660695828417-9cc2724bf656?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1660695828417-9cc2724bf656?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1660695828417-9cc2724bf656?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Tote Tenun Warna" width="560" height="700"  loading="lazy" >
+<h3>Tote Tenun Warna</h3><p>Kain tenun, gagang manik kayu</p><strong>Rp310.000</strong><button type="button" class="btn btn-outline" data-add="5" aria-label="Tambah Tote Tenun Warna ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="6"><img  src="https://images.unsplash.com/photo-1776219189008-b80cc6081517?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1776219189008-b80cc6081517?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1776219189008-b80cc6081517?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Tote Serat Gantung" width="560" height="700"  loading="lazy" >
+<h3>Tote Serat Gantung</h3><p>Serat agel, tali panjang</p><strong>Rp198.000</strong><button type="button" class="btn btn-outline" data-add="6" aria-label="Tambah Tote Serat Gantung ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="7"><img  src="https://images.unsplash.com/photo-1761484879483-0d3678e82b54?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1761484879483-0d3678e82b54?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1761484879483-0d3678e82b54?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Rotan Mandala" width="560" height="700"  loading="lazy" >
+<h3>Rotan Mandala</h3><p>Rotan ukir, kancing magnet</p><strong>Rp265.000</strong><button type="button" class="btn btn-outline" data-add="7" aria-label="Tambah Rotan Mandala ke keranjang">Tambah</button></article>
+                                    <article class="product" data-id="8"><img  src="https://images.unsplash.com/photo-1765115070689-43485654f37b?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700" srcset="https://images.unsplash.com/photo-1765115070689-43485654f37b?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=350 280w, https://images.unsplash.com/photo-1765115070689-43485654f37b?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=700 560w" sizes="(max-width: 700px) 100vw, 560px" alt="Keranjang Garis Pasar" width="560" height="700"  loading="lazy" >
+<h3>Keranjang Garis Pasar</h3><p>Tali plastik daur ulang</p><strong>Rp135.000</strong><button type="button" class="btn btn-outline" data-add="8" aria-label="Tambah Keranjang Garis Pasar ke keranjang">Tambah</button></article>
+                            </div>
+            <p id="noProducts" hidden>Tidak ada tas yang cocok. Coba kata lain atau pilih Semua.</p>
+        </div></section>
+
+        <section class="promise"><ul class="wrap"><li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+<div><strong>Kirim dalam 2 hari kerja</strong><span>Dari Yogyakarta ke seluruh Indonesia</span></div></li><li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<div><strong>Garansi anyaman 6 bulan</strong><span>Lepas atau putus, kami perbaiki</span></div></li><li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+<div><strong>Tukar dalam 7 hari</strong><span>Selama belum dipakai</span></div></li></ul></section>
+
+        <section class="section" id="perajin"><div class="wrap maker"><div><h2>Dibeli langsung dari perajinnya</h2><p>Setiap tas dikerjakan satu orang dari awal sampai selesai, dua hingga empat hari. Karena itu pola dan ukurannya bisa sedikit berbeda.</p><p>Perajin menentukan harganya sendiri, dan kami membayar saat tas selesai, bukan saat laku.</p></div><img  src="https://images.unsplash.com/photo-1768734836548-5be5fd6ef617?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=660" srcset="https://images.unsplash.com/photo-1768734836548-5be5fd6ef617?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=330 500w, https://images.unsplash.com/photo-1768734836548-5be5fd6ef617?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=660 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Tas dan keranjang anyaman berwarna di lapak pasar" width="1000" height="660"  loading="lazy" >
+</div></section>
+    </main>
+
+    <dialog id="cart" aria-labelledby="cartTitle"><div class="cart-head"><h2 id="cartTitle">Keranjang</h2><button type="button" class="close" id="closeCart" aria-label="Tutup keranjang"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button></div><div id="lines"></div><p class="total"><span>Total</span><span id="total"></span></p><button type="button" class="btn" id="checkout">Lanjut ke pembayaran</button><p id="notice" role="status"></p></dialog>
+
+    <footer class="footer" id="kontak"><div class="wrap"><div class="footer-grid">
+        <div><h3>Lungsin</h3><p>Jalan Contoh Anyaman No. 5<br>Yogyakarta 55000</p></div>
+        <div><h3>Belanja</h3><ul><li><a href="#katalog">Semua tas</a></li><li><a href="#perajin">Perajin</a></li></ul></div>
+        <div><h3>Bantuan</h3><ul><li>Pengiriman</li><li>Penukaran</li><li>Cara merawat</li></ul></div>
+        <div><h3>Kontak</h3><ul><li>(0274) 555 0190</li><li>halo@lungsin.example</li></ul></div>
+    </div><div class="footer-end"><span>© 2026 Lungsin</span><span>Foto: Unsplash</span></div></div></footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+            const products = [{"id":1,"name":"Tote Anyam Sagara","type":"Tote","detail":"Kulit sapi, rantai lepas-pasang","price":689000,"photo":"1598532163257-ae3c6b2524b6"},{"id":2,"name":"Keranjang Pesisir","type":"Keranjang","detail":"Serat palem dua warna","price":245000,"photo":"1763056531605-4e75d78e5016"},{"id":3,"name":"Keranjang Pasar Besar","type":"Keranjang","detail":"Bambu halus, gagang kulit","price":279000,"photo":"1524679813234-66a389fe1a42"},{"id":4,"name":"Selempang Bundar","type":"Selempang","detail":"Rotan pilin, tali kulit","price":225000,"photo":"1771237873540-4e4f4d5b0def"},{"id":5,"name":"Tote Tenun Warna","type":"Tote","detail":"Kain tenun, gagang manik kayu","price":310000,"photo":"1660695828417-9cc2724bf656"},{"id":6,"name":"Tote Serat Gantung","type":"Tote","detail":"Serat agel, tali panjang","price":198000,"photo":"1776219189008-b80cc6081517"},{"id":7,"name":"Rotan Mandala","type":"Selempang","detail":"Rotan ukir, kancing magnet","price":265000,"photo":"1761484879483-0d3678e82b54"},{"id":8,"name":"Keranjang Garis Pasar","type":"Keranjang","detail":"Tali plastik daur ulang","price":135000,"photo":"1765115070689-43485654f37b"}];
+            const quantities = {};
+            const cart = document.getElementById('cart');
+            const grid = document.getElementById('products');
+            const filters = document.querySelectorAll('#filters button');
+            const search = document.getElementById('search');
+            const sort = document.getElementById('sort');
+            const notice = document.getElementById('notice');
+            const rupiah = (amount) => 'Rp' + amount.toLocaleString('id-ID');
+
+            function renderCatalog() {
+                const type = document.querySelector('#filters [aria-pressed="true"]').dataset.type;
+                const word = search.value.trim().toLowerCase();
+                const sorters = { id: (a, b) => a.id - b.id, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price };
+                let shown = 0;
+
+                [...products].sort(sorters[sort.value]).forEach(function (product) {
+                    const card = grid.querySelector(`[data-id="${product.id}"]`);
+                    const matches = (!type || product.type === type) && `${product.name} ${product.detail}`.toLowerCase().includes(word);
+                    card.style.display = matches ? '' : 'none';
+                    shown += matches;
+                    grid.append(card);
+                });
+
+                document.getElementById('noProducts').hidden = shown > 0;
+            }
+
+            function change(id, amount) {
+                quantities[id] = Math.max(0, (quantities[id] || 0) + amount);
+                notice.textContent = '';
+                renderCart();
+            }
+
+            function renderCart() {
+                const chosen = products.filter((product) => quantities[product.id]);
+
+                const lines = chosen.map(function (product) {
+                    const line = document.createElement('div');
+                    const image = grid.querySelector(`[data-id="${product.id}"] img`).cloneNode();
+                    const text = document.createElement('div');
+                    const quantity = document.createElement('div');
+                    const price = document.createElement('p');
+
+                    const buttons = [['−', 'Kurangi', -1], ['+', 'Tambah', 1]].map(function ([label, action, amount]) {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.textContent = label;
+                        button.setAttribute('aria-label', `${action} ${product.name}`);
+                        button.addEventListener('click', () => change(product.id, amount));
+
+                        return button;
+                    });
+
+                    line.className = 'line';
+                    quantity.className = 'quantity';
+                    price.textContent = rupiah(product.price);
+                    text.append(product.name, price);
+                    quantity.append(buttons[0], String(quantities[product.id]), buttons[1]);
+                    line.append(image, text, quantity);
+
+                    return line;
+                });
+
+                document.getElementById('lines').replaceChildren(...(lines.length ? lines : ['Keranjang masih kosong.']));
+                document.getElementById('count').textContent = chosen.reduce((sum, product) => sum + quantities[product.id], 0);
+                document.getElementById('total').textContent = rupiah(chosen.reduce((sum, product) => sum + quantities[product.id] * product.price, 0));
+                document.getElementById('checkout').disabled = !chosen.length;
+            }
+
+            filters.forEach(function (filter) {
+                filter.addEventListener('click', function () {
+                    filters.forEach((other) => other.setAttribute('aria-pressed', other === filter));
+                    renderCatalog();
+                });
+            });
+            search.addEventListener('input', renderCatalog);
+            sort.addEventListener('change', renderCatalog);
+
+            document.querySelectorAll('[data-add]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    change(button.dataset.add, 1);
+                    cart.showModal();
+                });
+            });
+            document.getElementById('openCart').addEventListener('click', () => cart.showModal());
+            document.getElementById('closeCart').addEventListener('click', () => cart.close());
+            document.getElementById('checkout').addEventListener('click', function () {
+                notice.textContent = 'Ini hanya demo, jadi tidak ada pesanan yang dikirim.';
+            });
+
+            renderCart();
+        </script>
+
+</body>
+</html>

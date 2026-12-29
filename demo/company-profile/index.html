@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Karsa Bangun Konstruksi — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow:400,500,600,700|barlow-condensed:600,700|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+            :root { --font: Barlow, 'Segoe UI', sans-serif; --head: 'Barlow Condensed', Barlow, sans-serif; --brand: #20272d; --brand-dark: #0f1417; --accent: #f2b200; --accent-dark: #d99f00; --on-accent: #1b1500; --ink: #1b2126; --muted: #5d676f; --line: #d9dde0; --soft: #f2f3f4; --radius: 2px; --footer: #15191d; }
+            body { font-size: 17px; }
+            h1, h2, h3 { font-weight: 700; }
+
+            .info { background: var(--brand-dark); color: #c6ccd1; font-size: 15px; }
+            .info .wrap { display: flex; gap: 28px; padding: 10px 0; }
+            .info span { display: inline-flex; align-items: center; gap: 7px; }
+            .info span:last-child { margin-left: auto; }
+            .info .icon { width: 16px; height: 16px; color: var(--accent); }
+
+            .site-top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+            .site-top .wrap { display: flex; align-items: center; min-height: 80px; }
+            .logo { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 700 25px/1 var(--head); text-transform: uppercase; }
+            .logo svg { width: 42px; height: 42px; }
+            .nav { display: flex; align-items: center; gap: 28px; font-weight: 600; }
+            .nav a:not(.btn):hover { box-shadow: 0 3px 0 var(--accent); }
+
+            .hero { position: relative; display: flex; align-items: flex-end; min-height: 640px; color: #fff; }
+            .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+            .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 16, 19, .86), rgba(12, 16, 19, .5) 55%, rgba(12, 16, 19, .15)); }
+            .hero .wrap { position: relative; z-index: 1; padding: 80px 0 84px; }
+            .hero h1 { max-width: 720px; font-size: clamp(44px, 6.4vw, 82px); line-height: .98; }
+            .hero p { max-width: 520px; margin: 20px 0 30px; font-size: 20px; line-height: 1.5; }
+
+            .facts { background: var(--accent); }
+            .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); }
+            .facts dl > div { padding: 26px 24px; border-left: 1px solid rgba(0, 0, 0, .18); }
+            .facts dl > div:first-child { padding-left: 0; border: 0; }
+            .facts dd { font: 700 42px/1 var(--head); }
+            .facts dt { margin-top: 4px; font-weight: 500; }
+
+            .head h2, .work h2, .contact h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
+            .service { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+            .service + .service { margin-top: 28px; }
+            .service img { width: 100%; height: 360px; object-fit: cover; }
+            .service div { display: flex; flex-direction: column; justify-content: center; padding: 34px 48px; background: var(--soft); }
+            .service:nth-child(odd) img { order: 2; }
+            .service h3 { font-size: 32px; }
+            .service p { margin: 8px 0 14px; color: var(--muted); }
+            .service li { padding: 3px 0 3px 20px; position: relative; }
+            .service li::before { content: ''; position: absolute; left: 0; top: 13px; width: 9px; height: 9px; background: var(--accent); }
+
+            .work { background: var(--brand); color: #fff; }
+            .filters { display: flex; flex-wrap: wrap; gap: 4px; }
+            .filters button { min-height: 46px; padding: 9px 20px; border: 1px solid #56616a; background: none; font-weight: 600; }
+            .filters button:hover { border-color: var(--accent); }
+            .filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+            .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 22px; }
+            .projects img { width: 100%; height: 250px; object-fit: cover; }
+            .projects h3 { margin-top: 14px; font-size: 25px; }
+            .projects p { color: #b8c0c6; }
+
+            .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+            .steps li { padding-top: 18px; border-top: 4px solid var(--accent); counter-increment: step; }
+            .steps h3 { font-size: 25px; }
+            .steps h3::before { content: counter(step) '. '; }
+            .steps p { margin-top: 6px; color: var(--muted); }
+
+            .contact { background: var(--soft); }
+            .contact .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; }
+            .contact dl { margin-top: 26px; }
+            .contact dt { margin-top: 14px; color: var(--muted); font-size: 15px; }
+            .contact dd { font-weight: 600; }
+            .contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 32px; border-top: 5px solid var(--accent); background: #fff; }
+            .contact .wide { grid-column: 1 / -1; }
+
+            @media (max-width: 900px) {
+                .info span:nth-child(2), .info span:last-child { display: none; }
+                .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 5% 20px; border-bottom: 1px solid var(--line); background: #fff; }
+                .nav.open { display: flex; }
+                .nav a:not(.btn) { padding: 12px 0; }
+                .hero { min-height: 560px; }
+                .facts dl { grid-template-columns: 1fr 1fr; }
+                .facts dl > div { padding: 18px 0 18px 18px; }
+                .facts dl > div:nth-child(odd) { padding-left: 0; border: 0; }
+                .service, .contact .wrap { grid-template-columns: 1fr; gap: 0; }
+                .contact .wrap { gap: 32px; }
+                .service:nth-child(odd) img { order: 0; }
+                .service img { height: 240px; }
+                .service div { padding: 26px; }
+                .projects, .steps { grid-template-columns: 1fr 1fr; }
+            }
+
+            @media (max-width: 560px) {
+                .projects, .steps { grid-template-columns: 1fr; }
+                .contact form { grid-template-columns: 1fr; padding: 24px; }
+            }
+        </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Karsa%20Bangun."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<div class="info"><div class="wrap"><span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+(024) 555 0166</span><span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+proyek@karsabangun.example</span><span>Senin–Sabtu, 08.00–17.00</span></div></div>
+    <header class="site-top"><div class="wrap">
+        <a href="#beranda" class="logo"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#f2b200" d="M0 0h42v42H0z"/><path d="M10 33V9h6v9l9-9h8L22 20l11 13h-8l-9-11v11z" fill="#1b1500"/></svg>Karsa Bangun</a>
+        <nav class="nav" id="menu" aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#proyek">Proyek</a><a href="#alur">Alur kerja</a><a href="#kontak" class="btn btn-accent">Minta penawaran</a></nav>
+        <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div></header>
+
+    <main>
+        <section class="hero" id="beranda">
+            <img  src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100" srcset="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=550 950w, https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Pekerja merakit tulangan besi di lokasi proyek" width="1900" height="1100" >
+            <div class="wrap"><h1>Kontraktor gudang, ruko, dan kantor</h1><p>Satu tim dari perhitungan struktur sampai serah terima kunci, dengan laporan kemajuan setiap minggu.</p><div class="actions"><a href="#kontak" class="btn btn-accent">Minta penawaran</a><a href="#proyek" class="btn btn-ghost">Lihat proyek</a></div></div>
+        </section>
+
+        <div class="facts"><dl class="wrap"><div><dd>18</dd><dt>tahun beroperasi</dt></div><div><dd>126</dd><dt>proyek selesai</dt></div><div><dd>240</dd><dt>tenaga kerja bersertifikat</dt></div><div><dd>12 bln</dd><dt>masa pemeliharaan</dt></div></dl></div>
+
+        <section class="section" id="layanan"><div class="wrap">
+            <div class="head"><div><h2>Layanan</h2><p>Bisa diambil terpisah atau sebagai paket rancang-bangun.</p></div></div>
+            <div>
+                <article class="service"><img  src="https://images.unsplash.com/photo-1694521787799-ad4ad241cb39?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560" srcset="https://images.unsplash.com/photo-1694521787799-ad4ad241cb39?auto=format&amp;fit=crop&amp;q=75&amp;w=450&amp;h=280 450w, https://images.unsplash.com/photo-1694521787799-ad4ad241cb39?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560 900w" sizes="(max-width: 700px) 100vw, 900px" alt="Tim proyek berdiskusi di dalam bangunan" width="900" height="560"  loading="lazy" >
+<div><h3>Perencanaan dan perizinan</h3><p>Gambar kerja, perhitungan struktur, dan anggaran rinci sebelum satu bata pun dipasang.</p><ul><li>Survei lahan dan uji tanah</li><li>Gambar arsitektur dan struktur</li><li>Pengurusan PBG dan SLF</li></ul></div></article>
+                <article class="service"><img  src="https://images.unsplash.com/photo-1667207591431-0366faabde1a?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560" srcset="https://images.unsplash.com/photo-1667207591431-0366faabde1a?auto=format&amp;fit=crop&amp;q=75&amp;w=450&amp;h=280 450w, https://images.unsplash.com/photo-1667207591431-0366faabde1a?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560 900w" sizes="(max-width: 700px) 100vw, 900px" alt="Pekerja memasang tulangan beton" width="900" height="560"  loading="lazy" >
+<div><h3>Konstruksi beton dan baja</h3><p>Struktur dikerjakan tim sendiri, bukan disubkontrakkan, dan diawasi insinyur di lokasi.</p><ul><li>Pondasi dan struktur beton</li><li>Rangka baja bentang lebar</li><li>Atap, dinding, dan lantai industri</li></ul></div></article>
+                <article class="service"><img  src="https://images.unsplash.com/photo-1614127938540-a1139bee1841?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560" srcset="https://images.unsplash.com/photo-1614127938540-a1139bee1841?auto=format&amp;fit=crop&amp;q=75&amp;w=450&amp;h=280 450w, https://images.unsplash.com/photo-1614127938540-a1139bee1841?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=560 900w" sizes="(max-width: 700px) 100vw, 900px" alt="Dua pekerja di atas rangka bangunan" width="900" height="560"  loading="lazy" >
+<div><h3>Renovasi dan perluasan</h3><p>Dikerjakan per area supaya kantor atau gudang Anda tetap beroperasi.</p><ul><li>Penambahan lantai dan bentang</li><li>Perkuatan struktur lama</li><li>Pekerjaan malam bila diperlukan</li></ul></div></article>
+            </div>
+        </div></section>
+
+        <section class="section work" id="proyek"><div class="wrap">
+            <div class="head"><h2>Proyek terpilih</h2><div class="filters" id="filters" role="group" aria-label="Jenis proyek"><button type="button" aria-pressed="true" data-type="">Semua</button><button type="button" aria-pressed="false" data-type="Gudang">Gudang</button><button type="button" aria-pressed="false" data-type="Kantor">Kantor</button></div></div>
+            <div class="projects" id="projects">
+                                    <article data-type="Gudang"><img  src="https://images.unsplash.com/photo-1759310347467-578dfd846229?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1759310347467-578dfd846229?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1759310347467-578dfd846229?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Gudang Distribusi Timur" width="760" height="500"  loading="lazy" >
+<h3>Gudang Distribusi Timur</h3><p>Gudang 4.200 m², Bekasi (2026)</p></article>
+                                    <article data-type="Kantor"><img  src="https://images.unsplash.com/photo-1543892607-04657ef3a279?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1543892607-04657ef3a279?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1543892607-04657ef3a279?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Kantor Koperasi Mitra" width="760" height="500"  loading="lazy" >
+<h3>Kantor Koperasi Mitra</h3><p>Kantor 1.150 m², Malang (2025)</p></article>
+                                    <article data-type="Gudang"><img  src="https://images.unsplash.com/photo-1771531072574-af6ed6b954c0?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1771531072574-af6ed6b954c0?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1771531072574-af6ed6b954c0?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Pusat Logistik Pesisir" width="760" height="500"  loading="lazy" >
+<h3>Pusat Logistik Pesisir</h3><p>Gudang 6.800 m², Surabaya (2025)</p></article>
+                                    <article data-type="Kantor"><img  src="https://images.unsplash.com/photo-1621831337128-35676ca30868?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1621831337128-35676ca30868?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1621831337128-35676ca30868?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Menara Niaga Selatan" width="760" height="500"  loading="lazy" >
+<h3>Menara Niaga Selatan</h3><p>Kantor 9.400 m², Jakarta (2024)</p></article>
+                                    <article data-type="Gudang"><img  src="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Gudang Rak Tinggi Cikupa" width="760" height="500"  loading="lazy" >
+<h3>Gudang Rak Tinggi Cikupa</h3><p>Gudang 3.500 m², Tangerang (2024)</p></article>
+                                    <article data-type="Kantor"><img  src="https://images.unsplash.com/photo-1587994990528-14263e4ee443?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1587994990528-14263e4ee443?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1587994990528-14263e4ee443?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Kantor Cabang Utara" width="760" height="500"  loading="lazy" >
+<h3>Kantor Cabang Utara</h3><p>Kantor 2.050 m², Medan (2023)</p></article>
+                            </div>
+        </div></section>
+
+        <section class="section" id="alur"><div class="wrap">
+            <div class="head"><h2>Alur kerja</h2></div>
+            <ol class="steps"><li><h3>Survei</h3><p>Kami datang ke lahan dan mencatat kebutuhan. Gratis untuk dalam kota.</p></li><li><h3>Penawaran</h3><p>RAB rinci per pekerjaan, dikirim paling lama 10 hari kerja.</p></li><li><h3>Pembangunan</h3><p>Laporan foto dan kurva kemajuan dikirim setiap Jumat.</p></li><li><h3>Serah terima</h3><p>Pemeriksaan bersama, lalu masa pemeliharaan 12 bulan.</p></li></ol>
+        </div></section>
+
+        <section class="section contact" id="kontak"><div class="wrap">
+            <div><h2>Ceritakan rencana bangunan Anda</h2><p class="muted">Insinyur kami menghubungi dalam satu hari kerja.</p><dl><dt>Kantor</dt><dd>Jalan Contoh Industri No. 45, Semarang</dd><dt>Telepon</dt><dd>(024) 555 0166</dd><dt>Surel</dt><dd>proyek@karsabangun.example</dd></dl></div>
+            <form data-demo-form="Permintaan penawaran siap dikirim.">
+                <div class="field"><label for="name">Nama</label><input id="name" autocomplete="off" required></div>
+                <div class="field"><label for="phone">Nomor telepon</label><input id="phone" type="tel" autocomplete="off" required></div>
+                <div class="field"><label for="type">Jenis bangunan</label><select id="type"><option>Gudang</option><option>Ruko</option><option>Kantor</option><option>Renovasi</option></select></div>
+                <div class="field"><label for="size">Perkiraan luas (m²)</label><input id="size" inputmode="numeric"></div>
+                <div class="field wide"><label for="note">Keterangan</label><textarea id="note"></textarea></div>
+                <button class="btn btn-accent wide">Kirim permintaan</button>
+            </form>
+        </div></section>
+    </main>
+
+    <footer class="footer"><div class="wrap"><div class="footer-grid">
+        <div><h3>Karsa Bangun Konstruksi</h3><p>Kontraktor umum untuk bangunan usaha di Jawa dan Sumatra.</p></div>
+        <div><h3>Layanan</h3><ul><li><a href="#layanan">Perencanaan</a></li><li><a href="#layanan">Konstruksi</a></li><li><a href="#layanan">Renovasi</a></li></ul></div>
+        <div><h3>Perusahaan</h3><ul><li><a href="#proyek">Proyek</a></li><li><a href="#alur">Alur kerja</a></li></ul></div>
+        <div><h3>Kantor</h3><ul><li>Jalan Contoh Industri No. 45</li><li>(024) 555 0166</li></ul></div>
+    </div><div class="footer-end"><span>© 2026 Karsa Bangun Konstruksi</span><span>Foto: Unsplash</span></div></div></footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+            const filters = document.querySelectorAll('#filters button');
+
+            filters.forEach(function (filter) {
+                filter.addEventListener('click', function () {
+                    filters.forEach((other) => other.setAttribute('aria-pressed', other === filter));
+                    document.querySelectorAll('#projects article').forEach(function (project) {
+                        project.hidden = filter.dataset.type !== '' && project.dataset.type !== filter.dataset.type;
+                    });
+                });
+            });
+        </script>
+
+</body>
+</html>

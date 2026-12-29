@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Lajur Rental Mobil — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=sora:400,600,700|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: Sora, 'Segoe UI', sans-serif; --brand: #15181c; --brand-dark: #000; --accent: #d7263d; --accent-dark: #b51a30; --ink: #15181c; --muted: #61676f; --line: #dcdfe3; --soft: #f1f2f4; --radius: 6px; --footer: #15181c; }
+        .hero { position: relative; }
+        .hero > img { width: 100%; height: 600px; object-fit: cover; object-position: 50% 62%; }
+        .hero h1 { position: absolute; left: max(5vw, calc((100vw - 1180px) / 2)); top: 56px; max-width: 620px; color: #fff; font-size: clamp(34px, 4.8vw, 60px); line-height: 1.08; letter-spacing: -.045em; text-shadow: 0 1px 22px rgba(0, 0, 0, .55); }
+        .quote { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 18px; align-items: end; margin-top: -92px; padding: 28px; border-radius: 10px; background: #fff; box-shadow: 0 10px 34px rgba(0, 0, 0, .16); }
+        .quote .sum { display: block; }
+        .quote .sum span { color: var(--muted); font-size: 14px; }
+        .quote .sum strong { display: block; line-height: 1.2; }
+        .quote .btn { grid-column: 4; }
+        .quote p { grid-column: 1 / 4; align-self: center; color: var(--muted); }
+        .car { display: grid; grid-template-columns: 1.15fr 1fr auto; gap: 36px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+        .car img { width: 100%; height: 270px; object-fit: cover; border-radius: 8px; }
+        .car h3 { font-size: 29px; letter-spacing: -.03em; }
+        .car li { padding: 3px 0; color: var(--muted); }
+        .car > div:last-child { text-align: right; }
+        .car strong { display: block; font-size: 23px; white-space: nowrap; }
+        .car .btn { margin-top: 14px; }
+        .terms { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; }
+        .terms h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.035em; }
+        @media (max-width: 900px) { .quote { grid-template-columns: 1fr 1fr; margin-top: -60px; } .quote .btn, .quote p { grid-column: 1 / -1; } .car { grid-template-columns: 1fr 1fr; gap: 20px; } .car img { grid-column: 1 / -1; } .terms { grid-template-columns: 1fr; gap: 24px; } .hero > img { height: 480px; } }
+        @media (max-width: 520px) { .quote { grid-template-columns: 1fr; padding: 22px; } .car { grid-template-columns: 1fr; } .car > div:last-child { text-align: left; } .car .btn { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Lajur%20Rental."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">Lajur Rental</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#armada">Armada</a>
+                            <a href="#syarat">Syarat sewa</a>
+                            <a href="#kontak">Kontak</a>
+                    </nav>
+                    <a href="#hitung" class="btn btn-accent dh-cta">Hitung sewa</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><img  src="https://images.unsplash.com/photo-1547245324-d777c6f05e80?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1000" srcset="https://images.unsplash.com/photo-1547245324-d777c6f05e80?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=500 950w, https://images.unsplash.com/photo-1547245324-d777c6f05e80?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1000 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Mobil SUV melaju di jalan terbuka" width="1900" height="1000" >
+<h1>Mobil bersih, sopir tepat waktu, harga sudah jelas</h1></section>
+        <form class="wrap quote" id="hitung" data-demo-form="Permintaan sewa siap dikirim.">
+            <div class="field"><label for="car">Mobil</label><select id="car"><option value="950000">Fortuner</option><option value="850000">RAV4</option><option value="1600000">Land Cruiser Prado</option></select></div>
+            <div class="field"><label for="days">Lama sewa</label><select id="days"><option value="1" >1 hari</option><option value="2" >2 hari</option><option value="3" selected>3 hari</option><option value="5" >5 hari</option><option value="7" >7 hari</option><option value="14" >14 hari</option></select></div>
+            <div class="field"><label for="driver">Pengemudi</label><select id="driver"><option value="0">Lepas kunci</option><option value="250000">Dengan sopir</option></select></div>
+            <div class="sum" aria-live="polite"><span>Perkiraan total</span><strong id="total"></strong></div>
+            <p id="note"></p><button class="btn btn-accent">Ajukan sewa</button>
+        </form>
+        <section class="section" id="armada"><div class="wrap">
+            <div class="head"><div><h2>Armada</h2><p>Semua mobil keluaran 2022 ke atas, diservis setiap 5.000 km.</p></div></div>
+                            <article class="car"><img  src="https://images.unsplash.com/photo-1664783856972-ac9922d7b2d3?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520" srcset="https://images.unsplash.com/photo-1664783856972-ac9922d7b2d3?auto=format&amp;fit=crop&amp;q=75&amp;w=400&amp;h=260 400w, https://images.unsplash.com/photo-1664783856972-ac9922d7b2d3?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520 800w" sizes="(max-width: 700px) 100vw, 800px" alt="Fortuner" width="800" height="520"  loading="lazy" >
+<div><h3>Fortuner</h3><ul><li>7 penumpang</li><li>Matik, diesel</li><li>Asuransi dan pajak termasuk</li></ul></div><div><strong>Rp950.000</strong><span class="muted">per hari</span><br><button type="button" class="btn" data-car="950000">Pilih mobil ini</button></div></article>
+                            <article class="car"><img  src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520" srcset="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&amp;fit=crop&amp;q=75&amp;w=400&amp;h=260 400w, https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520 800w" sizes="(max-width: 700px) 100vw, 800px" alt="RAV4" width="800" height="520"  loading="lazy" >
+<div><h3>RAV4</h3><ul><li>5 penumpang</li><li>Matik, bensin</li><li>Asuransi dan pajak termasuk</li></ul></div><div><strong>Rp850.000</strong><span class="muted">per hari</span><br><button type="button" class="btn" data-car="850000">Pilih mobil ini</button></div></article>
+                            <article class="car"><img  src="https://images.unsplash.com/photo-1613859492095-85d9944f09f6?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520" srcset="https://images.unsplash.com/photo-1613859492095-85d9944f09f6?auto=format&amp;fit=crop&amp;q=75&amp;w=400&amp;h=260 400w, https://images.unsplash.com/photo-1613859492095-85d9944f09f6?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=520 800w" sizes="(max-width: 700px) 100vw, 800px" alt="Land Cruiser Prado" width="800" height="520"  loading="lazy" >
+<div><h3>Land Cruiser Prado</h3><ul><li>7 penumpang</li><li>Matik, diesel</li><li>Asuransi dan pajak termasuk</li></ul></div><div><strong>Rp1.600.000</strong><span class="muted">per hari</span><br><button type="button" class="btn" data-car="1600000">Pilih mobil ini</button></div></article>
+                    </div></section>
+        <section class="section soft" id="syarat"><div class="wrap terms"><h2>Syarat sewa</h2><div class="accordion"><details open><summary>Dokumen untuk lepas kunci</summary><p>KTP, SIM A yang masih berlaku, dan satu kartu identitas pendukung. Deposit dikembalikan saat mobil kembali.</p></details><details><summary>Wilayah pemakaian</summary><p>Seluruh Jawa dan Bali. Untuk luar pulau, beri tahu kami tiga hari sebelumnya.</p></details><details><summary>Terlambat mengembalikan</summary><p>Lebih dari dua jam dihitung 10% dari harga harian per jam.</p></details></div></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Lajur Rental</h3><p>Jalan Contoh Bandara No. 21, Yogyakarta</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#armada">Armada</a></li><li><a href="#syarat">Syarat sewa</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Setiap hari 06.00–22.00</li><li>Antar jemput bandara 24 jam</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(0274) 555 0131</li><li>sewa@lajur.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Lajur Rental</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const fields = ['car', 'days', 'driver'].map((id) => document.getElementById(id));
+
+        function calculate() {
+            const [car, days, driver] = fields.map((field) => Number(field.value));
+            const discount = days >= 7 ? .1 : 0;
+            document.getElementById('total').textContent = demoRupiah((car * (1 - discount) + driver) * days);
+            document.getElementById('note').textContent = discount ? 'Potongan 10% untuk sewa mobil 7 hari atau lebih sudah dihitung.' : 'Belum termasuk bensin dan tol. Sewa 7 hari ke atas dapat potongan 10%.';
+        }
+
+        fields.forEach((field) => field.addEventListener('change', calculate));
+        document.querySelectorAll('[data-car]').forEach((button) => button.addEventListener('click', function () {
+            fields[0].value = button.dataset.car;
+            calculate();
+            document.getElementById('hitung').scrollIntoView();
+        }));
+        calculate();
+    </script>
+
+</body>
+</html>

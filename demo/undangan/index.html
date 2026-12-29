@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Undangan Raka &amp; Sinta — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:500,600|marcellus:400|mulish:400,600|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: Mulish, 'Segoe UI', sans-serif; --head: Marcellus, Georgia, serif; --brand: #37482f; --brand-dark: #263420; --accent: #37482f; --accent-dark: #263420; --ink: #2b3127; --muted: #636b5d; --line: #d3d8cb; --soft: #edf0e7; --radius: 99px; --footer: #263420; }
+        h1, h2, h3 { font-weight: 400; }
+        .cover { position: relative; display: grid; place-items: start center; min-height: min(100vh, 860px); color: #fff; text-align: center; }
+        .cover > img { position: absolute; inset: 0; }
+        .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(22, 32, 18, .72), rgba(22, 32, 18, .45) 55%, rgba(22, 32, 18, .1)); }
+        .cover > div { position: relative; z-index: 1; padding: 64px 20px 40px; }
+        .cover h1 { font-size: clamp(56px, 10vw, 132px); line-height: 1; }
+        .cover p { font-size: 19px; }
+        .count { display: flex; justify-content: center; gap: 34px; margin: 28px 0; }
+        .count b { display: block; font: 400 40px/1 var(--head); font-variant-numeric: tabular-nums; }
+        .count span { font-size: 14px; }
+        .verse { max-width: 720px; margin: auto; padding: 96px 20px; font: 500 clamp(24px, 3vw, 32px)/1.4 'Cormorant Garamond', Georgia, serif; text-align: center; }
+        .couple { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; background: var(--soft); }
+        .couple > div { padding: 60px 8%; text-align: center; }
+        .couple h2 { font-size: 44px; }
+        .couple h3 { margin-top: 26px; font-size: 30px; }
+        .couple img { min-height: 560px; }
+        .events { display: grid; grid-template-columns: 1fr 1fr; max-width: 940px; }
+        .events article { padding: 14px 46px; text-align: center; }
+        .events article + article { border-left: 1px solid var(--line); }
+        .events h3 { margin-bottom: 14px; font-size: 34px; }
+        .events p { color: var(--muted); }
+        .events .btn { margin-top: 20px; }
+        .title { margin-bottom: 44px; font-size: clamp(34px, 5vw, 52px); text-align: center; }
+        .rsvp { max-width: 560px; }
+        .rsvp form { display: grid; gap: 18px; }
+        .rsvp .field input, .rsvp .field textarea { border-radius: 10px; }
+        .venue img { width: 100%; height: 520px; object-fit: cover; object-position: 50% 100%; }
+        .wishes { max-width: 560px; margin-top: 44px; }
+        .wishes li { padding: 16px 0; border-top: 1px solid var(--line); }
+        @media (max-width: 760px) { .count { gap: 22px; } .couple, .events { grid-template-columns: 1fr; } .couple img { min-height: 0; height: 380px; } .events article { padding: 26px 0; } .events article + article { border: 0; border-top: 1px solid var(--line); } .verse { padding-block: 64px; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Undangan%20Raka%20%26%20Sinta."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<main>
+        <section class="cover" id="beranda"><img class="fit" src="https://images.unsplash.com/photo-1541700513212-79f419c0221d?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1200" srcset="https://images.unsplash.com/photo-1541700513212-79f419c0221d?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=600 950w, https://images.unsplash.com/photo-1541700513212-79f419c0221d?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1200 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Pasangan berbusana adat berdiri di antara pepohonan" width="1900" height="1200" >
+<div><p>Dengan sukacita kami mengundang Anda</p><h1>Raka & Sinta</h1><p>Sabtu, 19 Juni 2027, di Yogyakarta</p><div class="count" id="count" role="timer" aria-label="Hitung mundur"><div><b data-unit="days">0</b><span>hari</span></div><div><b data-unit="hours">0</b><span>jam</span></div><div><b data-unit="minutes">0</b><span>menit</span></div><div><b data-unit="seconds">0</b><span>detik</span></div></div><a href="#hadir" class="btn btn-white">Konfirmasi kehadiran</a></div></section>
+        <p class="verse">Kami percaya rumah bukan soal tempat, tetapi soal siapa yang menunggu di dalamnya. Mulai hari itu, kami akan saling menunggu.</p>
+        <section class="couple"><img class="fit" src="https://images.unsplash.com/photo-1678782086537-0cefd87257b6?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=860" srcset="https://images.unsplash.com/photo-1678782086537-0cefd87257b6?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=430 500w, https://images.unsplash.com/photo-1678782086537-0cefd87257b6?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=860 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Pengantin menyematkan cincin" width="1000" height="860"  loading="lazy" >
+<div><h2>Kedua mempelai</h2><h3>Raka Pradipta</h3><p class="muted">Putra kedua dari Bapak Surya dan Ibu Lastri</p><h3>Sinta Maheswari</h3><p class="muted">Putri pertama dari Bapak Wibowo dan Ibu Ratna</p></div></section>
+        <section class="section"><h2 class="title">Rangkaian acara</h2><div class="wrap events"><article><h3>Akad nikah</h3><p>Sabtu, 19 Juni 2027<br>08.00–10.00 WIB</p><p>Pendopo Contoh Agung</p><button type="button" class="btn btn-outline" data-demo-action="Acara akan ditambahkan ke kalender.">Simpan ke kalender</button></article><article><h3>Resepsi</h3><p>Sabtu, 19 Juni 2027<br>11.00–14.00 WIB</p><p>Halaman Pendopo Contoh Agung</p><button type="button" class="btn btn-outline" data-demo-action="Peta lokasi akan terbuka.">Buka peta</button></article></div></section>
+        <section class="venue"><img  src="https://images.unsplash.com/photo-1610425303802-f09737e52e28?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1250" srcset="https://images.unsplash.com/photo-1610425303802-f09737e52e28?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=625 950w, https://images.unsplash.com/photo-1610425303802-f09737e52e28?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1250 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Pendopo joglo tempat acara berlangsung" width="1900" height="1250"  loading="lazy" >
+</section>
+        <section class="section" id="hadir"><h2 class="title">Apakah Anda akan hadir?</h2><div class="wrap rsvp"><form id="rsvp"><div class="field"><label for="guest">Nama</label><input id="guest" autocomplete="off" required></div><div><div class="choice" id="attend"><button type="button" aria-pressed="true" data-value="Hadir">Hadir</button><button type="button" aria-pressed="false" data-value="Belum bisa hadir">Belum bisa hadir</button></div></div><div class="field"><label for="wish">Ucapan untuk mempelai</label><textarea id="wish" required></textarea></div><button class="btn">Kirim konfirmasi</button></form></div><ul class="wrap wishes" id="wishes" aria-live="polite"><li><strong>Keluarga Hartono</strong> <span class="muted">Hadir</span><p>Selamat menempuh hidup baru. Sampai jumpa di Yogya!</p></li></ul></section>
+    </main>
+    <footer class="footer" style="padding-bottom: 60px; text-align: center"><h3 style="font-size: 30px">Raka & Sinta</h3><p>Terima kasih atas doa dan kehadirannya</p><p style="margin-top: 16px; font-size: 14px">Foto: Unsplash</p></footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const weddingDate = new Date('2027-06-19T08:00:00+07:00');
+        let attendance = 'Hadir';
+
+        function tick() {
+            const seconds = Math.max(0, Math.floor((weddingDate - Date.now()) / 1000));
+            const units = { days: Math.floor(seconds / 86400), hours: Math.floor(seconds / 3600) % 24, minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60 };
+            Object.entries(units).forEach(([unit, value]) => document.querySelector(`[data-unit="${unit}"]`).textContent = value);
+        }
+
+        tick();
+        setInterval(tick, 1000);
+        demoChoice('attend', (data) => attendance = data.value);
+
+        document.getElementById('rsvp').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const item = document.createElement('li');
+            const name = document.createElement('strong');
+            const status = document.createElement('span');
+            const wish = document.createElement('p');
+            name.textContent = document.getElementById('guest').value;
+            status.textContent = ' ' + attendance;
+            status.className = 'muted';
+            wish.textContent = document.getElementById('wish').value;
+            item.append(name, status, wish);
+            document.getElementById('wishes').prepend(item);
+            event.target.reset();
+            showDemoToast('Konfirmasi Anda tampil di daftar ucapan.');
+        });
+    </script>
+
+</body>
+</html>

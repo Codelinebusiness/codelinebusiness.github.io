@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Arung Timur — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+            :root { --font: Figtree, 'Segoe UI', sans-serif; --brand: #0d4a5e; --brand-dark: #093746; --accent: #e4602a; --accent-dark: #c74e1d; --ink: #16282f; --muted: #5a6a71; --line: #dbe2e5; --soft: #f2f6f7; --radius: 6px; --footer: #0b2f3b; }
+
+            .cover { position: relative; min-height: 690px; color: #fff; }
+            .cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+            .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6, 32, 42, .62), rgba(6, 32, 42, .2) 45%, rgba(6, 32, 42, .62)); }
+            .cover .wrap { position: relative; z-index: 2; }
+            .site-top { display: flex; align-items: center; gap: 30px; min-height: 84px; }
+            .logo { margin-right: auto; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+            .nav { display: flex; align-items: center; gap: 26px; font-weight: 600; }
+            .nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
+            .cover h1 { max-width: 720px; margin-top: 92px; font-size: clamp(38px, 5.4vw, 66px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; }
+            .cover p.lead { max-width: 520px; margin-top: 16px; font-size: 19px; }
+            .menu-button { background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff; }
+
+            .finder { position: relative; z-index: 3; margin-top: -58px; }
+            .finder form { display: grid; grid-template-columns: 1.3fr 1fr .8fr auto; gap: 16px; align-items: end; padding: 24px; border-radius: 10px; background: #fff; box-shadow: 0 8px 30px rgba(9, 40, 52, .18); }
+
+            .trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+            .trip { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+            .trip > img { width: 100%; height: 240px; object-fit: cover; }
+            .trip > div { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 22px; }
+            .trip h3 { font-size: 22px; }
+            .trip .meta { margin: 3px 0 10px; color: var(--muted); font-size: 15px; }
+            .trip .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: auto; padding-top: 18px; }
+            .trip strong { display: block; font-size: 21px; line-height: 1.2; }
+            .trip small { color: var(--muted); font-size: 14px; }
+            .trip .btn { min-height: 44px; padding: 9px 16px; }
+
+            .boat { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; align-items: center; }
+            .boat h2 { font-size: clamp(27px, 3.2vw, 38px); letter-spacing: -.02em; }
+            .boat-photos { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: 470px; }
+            .boat-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+            .boat-photos img:first-child { grid-row: 1 / 3; }
+            .boat p { margin: 14px 0 20px; color: var(--muted); }
+            .boat li { display: flex; gap: 10px; padding: 7px 0; }
+            .boat li .icon { margin-top: 3px; color: var(--accent); }
+
+            .schedule { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
+            .schedule h2 { margin-bottom: 18px; font-size: clamp(26px, 3vw, 36px); }
+            .schedule th { padding: 0 14px 10px 0; color: var(--muted); font-size: 14px; font-weight: 600; text-align: left; }
+            .schedule td { padding: 15px 14px 15px 0; border-top: 1px solid var(--line); }
+            .schedule td:first-child { font-weight: 600; }
+            .schedule td:last-child { padding-right: 0; text-align: right; }
+            .few { color: #b5441a; font-weight: 600; }
+            .cost { position: sticky; top: 20px; padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+            .cost h3 { margin-bottom: 16px; font-size: 20px; }
+            .cost dl > div { display: flex; justify-content: space-between; padding: 8px 0; }
+            .cost dl > div:last-child { margin: 8px 0 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 700; }
+            .people { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; font-weight: 600; }
+            .people div { display: flex; align-items: center; gap: 14px; }
+            .people button { width: 44px; height: 44px; border: 1px solid #aab2b9; border-radius: 6px; background: #fff; font-size: 20px; }
+            .people button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+            .people button:disabled { opacity: .4; cursor: not-allowed; }
+            .cost .btn { width: 100%; }
+
+            .faq { display: grid; grid-template-columns: 1fr 1.7fr; gap: 60px; }
+            .faq h2 { font-size: clamp(26px, 3vw, 36px); }
+
+            @media (max-width: 900px) {
+                .nav { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px 20px; border-radius: 8px; background: #fff; color: var(--ink); }
+                .nav.open { display: flex; }
+                .nav a:not(.btn) { padding: 11px 0; }
+                .cover { min-height: 620px; }
+                .cover h1 { margin-top: 60px; }
+                .finder form { grid-template-columns: 1fr 1fr; }
+                .trips, .boat, .schedule, .faq { grid-template-columns: 1fr; gap: 28px; }
+                .boat-photos { height: 340px; }
+            }
+
+            @media (max-width: 520px) {
+                .finder form { grid-template-columns: 1fr; }
+                .schedule table, .schedule tbody, .schedule tr { display: block; }
+                .schedule thead { display: none; }
+                .schedule tr { display: grid; grid-template-columns: 1fr auto; padding: 14px 0; border-top: 1px solid var(--line); }
+                .schedule td { padding: 1px 0; border: 0; }
+                .schedule td:last-child { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+            }
+        </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Arung%20Timur."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<div class="cover" id="beranda">
+        <img  src="https://images.unsplash.com/photo-1650445363412-275a423da839?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100" srcset="https://images.unsplash.com/photo-1650445363412-275a423da839?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=550 950w, https://images.unsplash.com/photo-1650445363412-275a423da839?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1100 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Kapal pinisi dengan layar merah berlayar di perairan Komodo" width="1900" height="1100" >
+        <div class="wrap">
+            <header class="site-top">
+                <a href="#beranda" class="logo">Arung Timur</a>
+                <nav class="nav" id="menu" aria-label="Menu utama"><a href="#paket">Paket</a><a href="#kapal">Kapal</a><a href="#jadwal">Jadwal & biaya</a><a href="#tanya">Tanya jawab</a><a href="#jadwal" class="btn btn-accent">Pesan kursi</a></nav>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+            </header>
+            <h1>Berlayar dari pulau ke pulau di timur Indonesia</h1>
+            <p class="lead">Open trip dan sewa kapal pinisi dengan awak yang sudah hafal arusnya.</p>
+        </div>
+    </div>
+
+    <main>
+        <div class="wrap finder">
+            <form id="finder">
+                <div class="field"><label for="route">Tujuan</label><select id="route"><option value="0">Komodo &amp; Padar</option><option value="1">Raja Ampat</option><option value="2">Kelor &amp; Kanawa</option></select></div>
+                <div class="field"><label for="month">Bulan</label><select id="month"><option>Januari 2027</option><option>Februari 2027</option></select></div>
+                <div class="field"><label for="group">Peserta</label><select id="group"><option value="1">1 orang</option><option value="2" selected>2 orang</option><option value="4">4 orang</option><option value="6">6 orang</option></select></div>
+                <button class="btn btn-accent"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+Cari jadwal</button>
+            </form>
+        </div>
+
+        <section class="section" id="paket">
+            <div class="wrap">
+                <div class="head"><div><h2>Paket open trip</h2><p>Berangkat bersama rombongan kecil, paling banyak 16 orang per kapal.</p></div></div>
+                <div class="trips">
+                                            <article class="trip">
+                            <img  src="https://images.unsplash.com/photo-1571366343168-631c5bcca7a4?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1571366343168-631c5bcca7a4?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1571366343168-631c5bcca7a4?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Pemandangan Komodo &amp; Padar" width="760" height="500"  loading="lazy" >
+                            <div>
+                                <h3>Komodo &amp; Padar</h3>
+                                <p class="meta">3 hari 2 malam, dari Labuan Bajo</p>
+                                <p>Mendaki Padar saat fajar, bertemu komodo di Rinca, snorkeling di Manta Point.</p>
+                                <div class="bottom"><p><small>Mulai</small><strong>Rp2.850.000</strong><small>per orang</small></p><button type="button" class="btn btn-outline" data-route="0">Cek jadwal</button></div>
+                            </div>
+                        </article>
+                                            <article class="trip">
+                            <img  src="https://images.unsplash.com/photo-1703769605297-cc74106244d9?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1703769605297-cc74106244d9?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1703769605297-cc74106244d9?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Pemandangan Raja Ampat" width="760" height="500"  loading="lazy" >
+                            <div>
+                                <h3>Raja Ampat</h3>
+                                <p class="meta">5 hari 4 malam, dari Sorong</p>
+                                <p>Gugusan karst Piaynemo, desa wisata Arborek, dan taman karang Cape Kri.</p>
+                                <div class="bottom"><p><small>Mulai</small><strong>Rp7.400.000</strong><small>per orang</small></p><button type="button" class="btn btn-outline" data-route="1">Cek jadwal</button></div>
+                            </div>
+                        </article>
+                                            <article class="trip">
+                            <img  src="https://images.unsplash.com/photo-1736477032333-ad90073f31d3?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500" srcset="https://images.unsplash.com/photo-1736477032333-ad90073f31d3?auto=format&amp;fit=crop&amp;q=75&amp;w=380&amp;h=250 380w, https://images.unsplash.com/photo-1736477032333-ad90073f31d3?auto=format&amp;fit=crop&amp;q=75&amp;w=760&amp;h=500 760w" sizes="(max-width: 700px) 100vw, 760px" alt="Pemandangan Kelor &amp; Kanawa" width="760" height="500"  loading="lazy" >
+                            <div>
+                                <h3>Kelor &amp; Kanawa</h3>
+                                <p class="meta">1 hari, dari Labuan Bajo</p>
+                                <p>Perjalanan sehari untuk keluarga. Laut tenang, trekking pendek, makan siang di kapal.</p>
+                                <div class="bottom"><p><small>Mulai</small><strong>Rp675.000</strong><small>per orang</small></p><button type="button" class="btn btn-outline" data-route="2">Cek jadwal</button></div>
+                            </div>
+                        </article>
+                                    </div>
+            </div>
+        </section>
+
+        <section class="section soft" id="kapal">
+            <div class="wrap boat">
+                <div class="boat-photos">
+                    <img  src="https://images.unsplash.com/photo-1738430275460-b9745a5ae507?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=940" srcset="https://images.unsplash.com/photo-1738430275460-b9745a5ae507?auto=format&amp;fit=crop&amp;q=75&amp;w=400&amp;h=470 400w, https://images.unsplash.com/photo-1738430275460-b9745a5ae507?auto=format&amp;fit=crop&amp;q=75&amp;w=800&amp;h=940 800w" sizes="(max-width: 700px) 100vw, 800px" alt="Kapal berlayar melewati pulau kecil" width="800" height="940"  loading="lazy" >
+                    <img  src="https://images.unsplash.com/photo-1747873202626-2a21f5274f5a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=460" srcset="https://images.unsplash.com/photo-1747873202626-2a21f5274f5a?auto=format&amp;fit=crop&amp;q=75&amp;w=250&amp;h=230 250w, https://images.unsplash.com/photo-1747873202626-2a21f5274f5a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=460 500w" sizes="(max-width: 700px) 100vw, 500px" alt="Pantai pasir putih dengan kapal bersandar" width="500" height="460"  loading="lazy" >
+                    <img  src="https://images.unsplash.com/photo-1724258207520-7870359e112a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=460" srcset="https://images.unsplash.com/photo-1724258207520-7870359e112a?auto=format&amp;fit=crop&amp;q=75&amp;w=250&amp;h=230 250w, https://images.unsplash.com/photo-1724258207520-7870359e112a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=460 500w" sizes="(max-width: 700px) 100vw, 500px" alt="Air jernih di atas terumbu karang" width="500" height="460"  loading="lazy" >
+                </div>
+                <div>
+                    <h2>Tidur, makan, dan menyelam dari kapal yang sama</h2>
+                    <p>Kapal kami dibangun di Bulukumba dan diperiksa syahbandar setiap akan berlayar.</p>
+                    <ul>
+                        <li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+Kabin ber-AC untuk 2–4 orang</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+Makan tiga kali sehari, bisa vegetarian</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+Alat snorkeling dan jaket pelampung untuk semua peserta</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+Pemandu lokal dan dokumentasi foto bawah air</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="jadwal">
+            <div class="wrap schedule">
+                <div>
+                    <h2>Jadwal keberangkatan</h2>
+                    <table>
+                        <thead><tr><th>Tanggal</th><th>Tujuan</th><th>Sisa kursi</th><th></th></tr></thead>
+                        <tbody>
+                                                            <tr><td>9–11 Januari 2027</td><td>Komodo &amp; Padar</td><td class="few">4 kursi</td><td><button type="button" class="link" style="border: 0; background: none; min-height: 44px" data-route="0" data-date="9–11 Januari 2027">Pilih</button></td></tr>
+                                                            <tr><td>16–18 Januari 2027</td><td>Komodo &amp; Padar</td><td class="">11 kursi</td><td><button type="button" class="link" style="border: 0; background: none; min-height: 44px" data-route="0" data-date="16–18 Januari 2027">Pilih</button></td></tr>
+                                                            <tr><td>20–24 Januari 2027</td><td>Raja Ampat</td><td class="">6 kursi</td><td><button type="button" class="link" style="border: 0; background: none; min-height: 44px" data-route="1" data-date="20–24 Januari 2027">Pilih</button></td></tr>
+                                                            <tr><td>23 Januari 2027</td><td>Kelor &amp; Kanawa</td><td class="">14 kursi</td><td><button type="button" class="link" style="border: 0; background: none; min-height: 44px" data-route="2" data-date="23 Januari 2027">Pilih</button></td></tr>
+                                                            <tr><td>6–8 Februari 2027</td><td>Komodo &amp; Padar</td><td class="few">Penuh</td><td><span class="muted">Daftar tunggu</span></td></tr>
+                                                    </tbody>
+                    </table>
+                </div>
+                <aside class="cost" aria-live="polite">
+                    <h3 id="costName"></h3>
+                    <p class="muted" id="costDate">Pilih tanggal dari tabel</p>
+                    <div class="people"><span>Peserta</span><div><button type="button" id="less" aria-label="Kurangi peserta">−</button><span id="people"></span><button type="button" id="more" aria-label="Tambah peserta">+</button></div></div>
+                    <dl><div><dt>Harga paket</dt><dd id="subtotal"></dd></div><div id="discountRow"><dt>Potongan rombongan 10%</dt><dd id="discount"></dd></div><div><dt>Total</dt><dd id="total"></dd></div></dl>
+                    <button type="button" class="btn btn-accent" data-demo-action="Pesanan kursi siap dikirim.">Pesan kursi</button>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section soft" id="tanya">
+            <div class="wrap faq"><h2>Sebelum berangkat</h2>
+                <div class="accordion">
+                    <details open><summary>Bagaimana kalau cuaca buruk?</summary><p>Keberangkatan mengikuti izin syahbandar. Kalau batal, Anda bisa pindah tanggal atau menerima uang kembali penuh.</p></details>
+                    <details><summary>Harus bisa berenang?</summary><p>Tidak. Pemandu mendampingi di air dan semua peserta memakai jaket pelampung.</p></details>
+                    <details><summary>Apakah tiket pesawat termasuk?</summary><p>Belum. Harga paket dihitung dari pelabuhan keberangkatan, termasuk jemputan dari bandara.</p></details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><div class="wrap"><div class="footer-grid">
+        <div><h3>Arung Timur</h3><p>Jalan Contoh Pelabuhan No. 7<br>Labuan Bajo, Nusa Tenggara Timur</p></div>
+        <div><h3>Perjalanan</h3><ul><li><a href="#paket">Paket open trip</a></li><li><a href="#jadwal">Jadwal</a></li></ul></div>
+        <div><h3>Bantuan</h3><ul><li><a href="#tanya">Tanya jawab</a></li><li><a href="#kapal">Fasilitas kapal</a></li></ul></div>
+        <div><h3>Kantor</h3><ul><li>(0385) 555 0110</li><li>halo@arungtimur.example</li></ul></div>
+    </div><div class="footer-end"><span>© 2026 Arung Timur</span><span>Foto: Unsplash</span></div></div></footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+            const trips = [{"id":"komodo","name":"Komodo \u0026 Padar","photo":"1571366343168-631c5bcca7a4","days":"3 hari 2 malam","from":"Labuan Bajo","price":2850000,"text":"Mendaki Padar saat fajar, bertemu komodo di Rinca, snorkeling di Manta Point."},{"id":"raja-ampat","name":"Raja Ampat","photo":"1703769605297-cc74106244d9","days":"5 hari 4 malam","from":"Sorong","price":7400000,"text":"Gugusan karst Piaynemo, desa wisata Arborek, dan taman karang Cape Kri."},{"id":"kelor","name":"Kelor \u0026 Kanawa","photo":"1736477032333-ad90073f31d3","days":"1 hari","from":"Labuan Bajo","price":675000,"text":"Perjalanan sehari untuk keluarga. Laut tenang, trekking pendek, makan siang di kapal."}];
+            const order = { route: 0, people: 2 };
+            const rupiah = (amount) => 'Rp' + amount.toLocaleString('id-ID');
+            const show = (id, text) => document.getElementById(id).textContent = text;
+
+            function renderCost() {
+                const subtotal = trips[order.route].price * order.people;
+                const discount = order.people >= 6 ? subtotal * .1 : 0;
+                show('costName', trips[order.route].name);
+                show('people', order.people);
+                show('subtotal', rupiah(subtotal));
+                show('discount', '−' + rupiah(discount));
+                show('total', rupiah(subtotal - discount));
+                document.getElementById('discountRow').hidden = !discount;
+                document.getElementById('discountRow').style.display = discount ? '' : 'none';
+                document.getElementById('less').disabled = order.people === 1;
+                document.getElementById('more').disabled = order.people === 16;
+            }
+
+            function changePeople(amount) {
+                order.people += amount;
+                renderCost();
+            }
+
+            document.getElementById('less').addEventListener('click', () => changePeople(-1));
+            document.getElementById('more').addEventListener('click', () => changePeople(1));
+
+            document.querySelectorAll('[data-route]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    order.route = Number(button.dataset.route);
+                    show('costDate', button.dataset.date ? 'Berangkat ' + button.dataset.date : 'Pilih tanggal dari tabel');
+                    renderCost();
+
+                    if (!button.dataset.date) {
+                        document.getElementById('jadwal').scrollIntoView();
+                    }
+                });
+            });
+
+            document.getElementById('finder').addEventListener('submit', function (event) {
+                event.preventDefault();
+                order.route = Number(document.getElementById('route').value);
+                order.people = Number(document.getElementById('group').value);
+                renderCost();
+                document.getElementById('jadwal').scrollIntoView();
+            });
+
+            renderCost();
+        </script>
+
+</body>
+</html>

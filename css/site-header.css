@@ -1,0 +1,88 @@
+/* Kop CODELINE: dipakai di situs utama dan di atas setiap halaman demo. */
+
+.site-header {
+    --primary: #2a6df0;
+    --primary-hover: #3d7dfa;
+    --accent: #69a4ff;
+    --surface: #111d30;
+    --border: #26364e;
+    font: 400 16px/1.65 'Schibsted Grotesk', 'Segoe UI', Arial, sans-serif;
+    color: #f8fafc;
+}
+
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(11, 18, 32, .94); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.site-header .container { width: min(1120px, 90%); margin-inline: auto; display: flex; align-items: center; gap: 26px; min-height: 76px; }
+.codeline-logo { display: inline-flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 800; line-height: 1; }
+.codeline-logo img { flex: none; width: 38px; height: 38px; }
+.codeline-logo-text span { color: var(--accent); }
+
+.site-header .nav-links { display: flex; gap: 6px; margin-left: auto; font-size: 15px; color: #cbd5e1; }
+.site-header .nav-links a { padding: 10px; border-radius: 8px; transition: color .18s ease, background-color .18s ease; }
+.site-header .nav-links a:hover { background: rgba(105, 164, 255, .1); color: #fff; }
+.site-header .nav-links a[aria-current] { color: var(--accent); font-weight: 700; }
+
+.site-header .menu-toggle { display: none; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid #4a5f7f; border-radius: 10px; background: rgba(255, 255, 255, .04); color: #fff; cursor: pointer; }
+.site-header .menu-toggle svg { width: 22px; height: 22px; }
+.codeline-logo img { background: none; }
+.site-header :focus-visible { outline: 3px solid #ffc857; outline-offset: 3px; }
+
+/* Demo punya kop sendiri yang menempel, jadi kop CODELINE ikut tergulir. */
+.site-header-demo { position: relative; background: #0b1220; }
+
+/* Tombol */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: 700 16px/1.25 'Schibsted Grotesk', 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.button svg { flex: none; width: 20px; height: 20px; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
+
+.button-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 8px 22px rgba(42, 109, 240, .34);
+}
+
+.button-primary:hover { background: var(--primary-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 12px 28px rgba(42, 109, 240, .46); }
+.button-primary:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 12px rgba(42, 109, 240, .34); }
+
+.button-small { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+
+@media (max-width: 960px) {
+    .site-header .container { gap: 12px; }
+    .site-header .button { margin-left: auto; }
+    .site-header .menu-toggle { display: grid; }
+    .site-header .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; margin: 0; padding: 14px 5% 20px; border-bottom: 1px solid var(--border); background: var(--surface); font-size: 17px; }
+    .site-header .nav-links.show { display: flex; }
+}
+
+@media (max-width: 480px) {
+    .site-header .button svg { display: none; }
+    .site-header .button { padding-inline: 13px; }
+    .site-header .codeline-logo { gap: 8px; font-size: 20px; }
+    .site-header .codeline-logo img { width: 32px; height: 32px; }
+}
+
+@media (max-width: 370px) {
+    .site-header .container { gap: 8px; }
+    .site-header .codeline-logo { gap: 7px; font-size: 17px; }
+    .site-header .codeline-logo img { width: 28px; height: 28px; }
+    .site-header .button { padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header *, .button { transition: none; }
+}

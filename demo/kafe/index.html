@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Selasar Kopi — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=work-sans:400,500,600,700,800|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+            :root { --font: 'Work Sans', 'Segoe UI', sans-serif; --brand: #1c3b2a; --brand-dark: #122a1d; --accent: #c4492b; --accent-dark: #a63a20; --ink: #1a1d1b; --muted: #636a66; --line: #dfe2e0; --soft: #f3f4f2; --radius: 0; --footer: #122a1d; }
+
+            .site-top { position: sticky; top: 0; z-index: 10; background: #fff; }
+            .site-top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 82px; }
+            .logo { font-size: 25px; font-weight: 800; line-height: .9; letter-spacing: -.05em; text-align: center; }
+            .nav { display: flex; gap: 26px; font-weight: 600; }
+            .nav a:hover { color: var(--accent); }
+            .site-top .btn { justify-self: end; }
+
+            .hero figure { overflow: hidden; height: min(68vh, 620px); min-height: 380px; }
+            .hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; transform: scale(1.24); transform-origin: 100% 60%; }
+            .hero .wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: end; padding: 44px 0 0; }
+            .hero h1 { font-size: clamp(40px, 6.2vw, 80px); font-weight: 800; line-height: .98; letter-spacing: -.055em; }
+            .hero p { margin-bottom: 20px; font-size: 18px; }
+
+            .order { display: grid; grid-template-columns: 1fr 330px; gap: 54px; align-items: start; }
+            .tabs { display: flex; gap: 28px; margin-bottom: 14px; }
+            .tabs button { padding: 6px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-size: clamp(25px, 3vw, 36px); font-weight: 800; letter-spacing: -.04em; }
+            .tabs button:hover { color: var(--ink); }
+            .tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--ink); }
+            .item { display: grid; grid-template-columns: 104px 1fr auto auto; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+            .item img { width: 104px; height: 104px; object-fit: cover; }
+            .item h3 { font-size: 19px; }
+            .item p { color: var(--muted); font-size: 15px; }
+            .item strong { white-space: nowrap; }
+            .add { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--brand); background: #fff; color: var(--brand); }
+            .add:hover { background: var(--brand); color: #fff; }
+            .bill { position: sticky; top: 104px; padding: 26px; background: var(--soft); }
+            .bill h2 { margin-bottom: 14px; font-size: 21px; }
+            .bill li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+            .bill li div { display: flex; align-items: center; gap: 10px; }
+            .bill li button { width: 32px; height: 32px; border: 1px solid #aab2ad; background: #fff; line-height: 1; }
+            .bill .sum { display: flex; justify-content: space-between; margin: 16px 0; font-size: 19px; font-weight: 700; }
+            .bill .btn { width: 100%; }
+
+            .place { display: grid; grid-template-columns: 1fr 1fr; background: var(--brand); color: #fff; }
+            .place > img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
+            .place > div { align-self: center; width: min(500px, 90%); margin: auto; padding: 60px 0; }
+            .place h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.02; letter-spacing: -.045em; }
+            .place table { margin: 24px 0; }
+            .place th, .place td { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .24); text-align: left; font-weight: 500; vertical-align: top; }
+            .place th { width: 38%; color: #b9cbbf; }
+
+            .beans { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; }
+            .beans h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.02; letter-spacing: -.045em; }
+            .beans p { margin: 16px 0 22px; color: var(--muted); font-size: 17px; }
+            .beans img { width: 100%; }
+
+            @media (max-width: 900px) {
+                .site-top .wrap { display: flex; gap: 12px; }
+                .logo { margin-right: auto; text-align: left; }
+                .menu-button { order: 3; }
+                .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px 5% 18px; border-bottom: 1px solid var(--line); background: #fff; }
+                .nav.open { display: flex; }
+                .nav a { padding: 12px 0; }
+                .hero figure { min-height: 320px; height: 44vh; }
+                .hero .wrap, .order, .place, .beans { grid-template-columns: 1fr; gap: 26px; }
+                .place { gap: 0; }
+                .place > img { min-height: 0; height: 300px; }
+                .bill { position: static; }
+            }
+
+            @media (max-width: 560px) {
+                .item { grid-template-columns: 76px 1fr auto; gap: 4px 14px; }
+                .item img { grid-row: 1 / 3; width: 76px; height: 86px; }
+                .item strong { grid-column: 2; }
+                .add { grid-column: 3; grid-row: 1 / 3; }
+            }
+        </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Selasar%20Kopi."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="site-top"><div class="wrap">
+        <nav class="nav" id="menu" aria-label="Menu utama"><a href="#pesan">Menu</a><a href="#tempat">Tempat</a><a href="#biji">Biji kopi</a></nav>
+        <a href="#beranda" class="logo">selasar<br>kopi</a>
+        <a href="#pesan" class="btn">Pesan ambil</a>
+        <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div></header>
+
+    <main>
+        <section class="hero" id="beranda">
+            <figure><img  src="https://images.unsplash.com/photo-1674391836853-508e6583880c?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1000" srcset="https://images.unsplash.com/photo-1674391836853-508e6583880c?auto=format&amp;fit=crop&amp;q=75&amp;w=950&amp;h=500 950w, https://images.unsplash.com/photo-1674391836853-508e6583880c?auto=format&amp;fit=crop&amp;q=75&amp;w=1900&amp;h=1000 1900w" sizes="(max-width: 700px) 100vw, 1900px" alt="Area duduk semi terbuka dengan meja kayu dan tanaman" width="1900" height="1000" >
+</figure>
+            <div class="wrap"><h1>Ngopi di teras, pulang sore.</h1><div><p>Kedai kopi dan dapur rumahan di Bandung. Duduk di dalam, di teras, atau pesan dulu lalu ambil.</p><div class="actions"><a href="#pesan" class="btn btn-accent">Lihat menu</a><a href="#tempat" class="btn btn-outline">Jam dan lokasi</a></div></div></div>
+        </section>
+
+        <section class="section" id="pesan"><div class="wrap order">
+            <div>
+                <div class="tabs" role="tablist" aria-label="Kategori menu">
+                                            <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Kopi</button>
+                                            <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false">Makanan</button>
+                                    </div>
+                                    <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" >
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Kopi susu aren</h3><p>Espresso, susu segar, gula aren cair</p></div><strong>Rp22.000</strong><button type="button" class="add" data-name="Kopi susu aren" data-price="22000" aria-label="Tambah Kopi susu aren"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Es kopi hitam</h3><p>Seduh dingin 14 jam, biji Gayo</p></div><strong>Rp20.000</strong><button type="button" class="add" data-name="Es kopi hitam" data-price="20000" aria-label="Tambah Es kopi hitam"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1693572292294-2f80e1d03cf1?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1693572292294-2f80e1d03cf1?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1693572292294-2f80e1d03cf1?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Cappuccino</h3><p>Panas, dua shot espresso</p></div><strong>Rp26.000</strong><button type="button" class="add" data-name="Cappuccino" data-price="26000" aria-label="Tambah Cappuccino"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1728978096068-0f15dc964c4c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1728978096068-0f15dc964c4c?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1728978096068-0f15dc964c4c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Kopi susu dobel</h3><p>Untuk yang butuh lebih pahit</p></div><strong>Rp27.000</strong><button type="button" class="add" data-name="Kopi susu dobel" data-price="27000" aria-label="Tambah Kopi susu dobel"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                            </div>
+                                    <div role="tabpanel" id="panel-1" aria-labelledby="tab-1"  hidden >
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1666239308347-4292ea2ff777?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1666239308347-4292ea2ff777?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1666239308347-4292ea2ff777?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Nasi ayam bakar</h3><p>Ayam bakar, urap, dan sambal</p></div><strong>Rp38.000</strong><button type="button" class="add" data-name="Nasi ayam bakar" data-price="38000" aria-label="Tambah Nasi ayam bakar"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1680674814945-7945d913319c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1680674814945-7945d913319c?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1680674814945-7945d913319c?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Mi goreng rumahan</h3><p>Telur, sayur, dan kerupuk</p></div><strong>Rp32.000</strong><button type="button" class="add" data-name="Mi goreng rumahan" data-price="32000" aria-label="Tambah Mi goreng rumahan"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1564671165093-20688ff1fffa?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1564671165093-20688ff1fffa?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1564671165093-20688ff1fffa?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Ayam saus telur asin</h3><p>Dengan nasi putih hangat</p></div><strong>Rp36.000</strong><button type="button" class="add" data-name="Ayam saus telur asin" data-price="36000" aria-label="Tambah Ayam saus telur asin"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                                    <article class="item"><img  src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240" srcset="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&amp;fit=crop&amp;q=75&amp;w=120&amp;h=120 120w, https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&amp;fit=crop&amp;q=75&amp;w=240&amp;h=240 240w" sizes="(max-width: 700px) 100vw, 240px" alt="" width="240" height="240"  loading="lazy" >
+<div><h3>Semur daging pedas</h3><p>Dimasak pelan selama tiga jam</p></div><strong>Rp45.000</strong><button type="button" class="add" data-name="Semur daging pedas" data-price="45000" aria-label="Tambah Semur daging pedas"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button></article>
+                                            </div>
+                            </div>
+            <aside class="bill"><h2>Pesanan ambil</h2><ul id="bill"></ul><p class="muted" id="emptyBill">Belum ada pesanan. Tekan tanda tambah di menu.</p><p class="sum"><span>Total</span><span id="billTotal"></span></p><button type="button" class="btn" id="sendOrder" data-demo-action="Pesanan siap dikirim ke dapur.">Pesan, ambil 15 menit lagi</button></aside>
+        </div></section>
+
+        <section class="place" id="tempat">
+            <img  src="https://images.unsplash.com/photo-1512192397443-4fd4ed400de3?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=900" srcset="https://images.unsplash.com/photo-1512192397443-4fd4ed400de3?auto=format&amp;fit=crop&amp;q=75&amp;w=550&amp;h=450 550w, https://images.unsplash.com/photo-1512192397443-4fd4ed400de3?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=900 1100w" sizes="(max-width: 700px) 100vw, 1100px" alt="Bar kopi dengan mesin espresso dan barista" width="1100" height="900"  loading="lazy" >
+            <div><h2>Buka setiap hari, termasuk tanggal merah</h2>
+                <table><tr><th scope="row">Senin–Jumat</th><td>07.00–22.00</td></tr><tr><th scope="row">Akhir pekan</th><td>08.00–23.00</td></tr><tr><th scope="row">Alamat</th><td>Jalan Contoh No. 12, Bandung</td></tr><tr><th scope="row">Fasilitas</th><td>Wifi, colokan di tiap meja, musala, parkir motor</td></tr></table>
+                <div class="actions"><button type="button" class="btn btn-white" data-demo-action="Peta lokasi akan terbuka di sini.">Petunjuk arah</button><button type="button" class="btn btn-ghost" data-demo-action="Formulir reservasi akan terbuka di sini.">Reservasi meja</button></div>
+            </div>
+        </section>
+
+        <section class="section" id="biji"><div class="wrap beans">
+            <div><h2>Biji dari Gayo dan Ciwidey, disangrai tiap Selasa</h2><p>Kami membeli langsung dari dua kelompok tani dan menyangrai sedikit demi sedikit, supaya yang Anda minum tidak lebih dari dua minggu umurnya.</p><button type="button" class="btn btn-outline" data-demo-action="Halaman biji kopi akan terbuka di sini.">Beli biji 200 gram</button></div>
+            <img  src="https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=680" srcset="https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=340 500w, https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=680 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Susu dituangkan ke segelas es kopi" width="1000" height="680"  loading="lazy" >
+        </div></section>
+    </main>
+
+    <footer class="footer"><div class="wrap"><div class="footer-grid">
+        <div><h3>Selasar Kopi</h3><p>Jalan Contoh No. 12<br>Bandung 40000</p></div>
+        <div><h3>Kunjungi</h3><ul><li><a href="#pesan">Menu</a></li><li><a href="#tempat">Jam buka</a></li></ul></div>
+        <div><h3>Lainnya</h3><ul><li><a href="#biji">Biji kopi</a></li><li><a href="#tempat">Reservasi</a></li></ul></div>
+        <div><h3>Kontak</h3><ul><li>(022) 555 0123</li><li>halo@selasarkopi.example</li></ul></div>
+    </div><div class="footer-end"><span>© 2026 Selasar Kopi</span><span>Foto: Unsplash</span></div></div></footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+            const tabs = document.querySelectorAll('[role="tab"]');
+            const order = new Map();
+            const rupiah = (amount) => 'Rp' + amount.toLocaleString('id-ID');
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(function (other) {
+                        other.setAttribute('aria-selected', other === tab);
+                        document.getElementById(other.getAttribute('aria-controls')).hidden = other !== tab;
+                    });
+                });
+            });
+
+            function changeOrder(name, price, amount) {
+                const count = (order.get(name)?.count || 0) + amount;
+                count > 0 ? order.set(name, { price, count }) : order.delete(name);
+                renderBill();
+            }
+
+            function renderBill() {
+                let total = 0;
+
+                document.getElementById('bill').replaceChildren(...[...order].map(function ([name, { price, count }]) {
+                    total += price * count;
+                    const line = document.createElement('li');
+                    const controls = document.createElement('div');
+
+                    const buttons = [['−', 'Kurangi', -1], ['+', 'Tambah', 1]].map(function ([text, label, amount]) {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.textContent = text;
+                        button.setAttribute('aria-label', `${label} ${name}`);
+                        button.addEventListener('click', () => changeOrder(name, price, amount));
+
+                        return button;
+                    });
+
+                    controls.append(buttons[0], String(count), buttons[1]);
+                    line.append(name, controls);
+
+                    return line;
+                }));
+
+                document.getElementById('emptyBill').hidden = order.size > 0;
+                document.getElementById('billTotal').textContent = rupiah(total);
+                document.getElementById('sendOrder').disabled = order.size === 0;
+            }
+
+            document.querySelectorAll('.add').forEach(function (button) {
+                button.addEventListener('click', () => changeOrder(button.dataset.name, Number(button.dataset.price), 1));
+            });
+
+            renderBill();
+        </script>
+
+</body>
+</html>

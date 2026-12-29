@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Lacikas, Aplikasi Kasir Warung — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=public-sans:400,500,600,700,800|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: 'Public Sans', 'Segoe UI', sans-serif; --brand: #0a7d4f; --brand-dark: #07623d; --accent: #0a7d4f; --accent-dark: #07623d; --ink: #17231d; --muted: #58645e; --line: #d7dfdb; --soft: #eef4f1; --radius: 8px; --footer: #123024; }
+        .dh-logo { font-weight: 800; letter-spacing: -.03em; }
+        .hero { padding: 64px 0 0; background: var(--soft); }
+        .hero .copy { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: end; margin-bottom: 40px; }
+        .hero h1 { font-size: clamp(36px, 5vw, 62px); font-weight: 800; line-height: 1.06; letter-spacing: -.04em; }
+        .hero .copy p { margin-bottom: 18px; color: var(--muted); font-size: 18px; }
+        .app { display: grid; grid-template-columns: 168px 1fr 310px; overflow: hidden; border: 1px solid #b9c6bf; border-bottom: 0; border-radius: 12px 12px 0 0; background: #fff; box-shadow: 0 -6px 40px rgba(18, 48, 36, .12); }
+        .app aside { padding: 20px 12px; background: #123024; color: #bcd0c6; font-size: 15px; }
+        .app aside b { display: block; margin: 0 10px 18px; color: #fff; }
+        .app aside span { display: block; padding: 10px; border-radius: 6px; }
+        .app aside span:first-of-type { background: #24513e; color: #fff; }
+        .shelf { padding: 24px; }
+        .shelf h2, .receipt h2 { margin-bottom: 4px; font-size: 20px; }
+        .goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+        .goods button { min-height: 104px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-align: left; }
+        .goods button:hover { border-color: var(--brand); background: var(--soft); }
+        .goods button:active { transform: translateY(1px); }
+        .goods b { display: block; font-weight: 600; line-height: 1.3; }
+        .goods span { color: var(--brand); font-weight: 600; }
+        .receipt { display: flex; flex-direction: column; padding: 24px; border-left: 1px solid var(--line); }
+        .receipt ul { flex: 1; min-height: 190px; margin: 12px 0; }
+        .receipt li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .receipt .sum { padding: 14px 0; border-top: 1px dashed #9fb0a7; }
+        .receipt .btn { width: 100%; }
+        .why { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .why h2, .plans h2 { font-size: clamp(27px, 3.200vw, 40px); font-weight: 800; letter-spacing: -.035em; }
+        .why img { width: 100%; height: 470px; object-fit: cover; border-radius: 12px; }
+        .why dt { margin-top: 24px; font-size: 19px; font-weight: 700; }
+        .why dd { color: var(--muted); }
+        .plans th, .plans td { padding: 17px 16px; border-bottom: 1px solid var(--line); text-align: center; }
+        .plans th:first-child { padding-left: 0; font-weight: 500; text-align: left; }
+        .plans thead th { font-size: 19px; vertical-align: bottom; }
+        .plans thead span { display: block; font-size: 25px; font-weight: 800; letter-spacing: -.03em; }
+        .plans td .icon { margin: auto; color: var(--brand); }
+        .plans .scroll { position: relative; overflow-x: auto; }
+        .end { background: var(--brand); color: #fff; text-align: center; }
+        .end h2 { max-width: 640px; margin: 0 auto 22px; font-size: clamp(29px, 4vw, 48px); font-weight: 800; letter-spacing: -.04em; }
+        @media (max-width: 1000px) { .app { grid-template-columns: 1fr 280px; } .app aside { display: none; } }
+        @media (max-width: 760px) { .hero .copy, .app, .why { grid-template-columns: minmax(0, 1fr); gap: 20px; } .app { gap: 0; } .goods { grid-template-columns: 1fr 1fr; } .receipt { border: 0; border-top: 1px solid var(--line); } .receipt ul { min-height: 60px; } .why img { height: 270px; } .plans th, .plans td { padding: 14px 8px; font-size: 15px; } .plans thead span { font-size: 18px; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20aplikasi%20kasir%20Lacikas."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">lacikas</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#beranda">Coba kasir</a>
+                            <a href="#fitur">Fitur</a>
+                            <a href="#harga">Harga</a>
+                    </nav>
+                    <a href="#harga" class="btn btn-accent dh-cta">Daftar gratis</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><div class="wrap"><div class="copy"><h1>Kasir warung yang bisa dipakai siapa saja di rumah</h1><div><p>Catat penjualan, stok, dan utang pelanggan dari HP atau laptop. Tetap jalan saat internet mati.</p><a href="#harga" class="btn">Mulai gratis 30 hari</a></div></div>
+            <div class="app"><aside aria-hidden="true"><b>Warung Contoh</b><span>Kasir</span><span>Stok</span><span>Utang</span><span>Laporan</span><span>Pengaturan</span></aside><div class="shelf"><h2>Kasir</h2><p class="muted">Tekan barang untuk mencobanya.</p><div class="goods" id="goods"><button type="button" data-name="Beras 5 kg" data-price="74000"><b>Beras 5 kg</b><span>Rp74.000</span></button><button type="button" data-name="Minyak goreng 1 L" data-price="19500"><b>Minyak goreng 1 L</b><span>Rp19.500</span></button><button type="button" data-name="Telur 1 kg" data-price="29000"><b>Telur 1 kg</b><span>Rp29.000</span></button><button type="button" data-name="Gula 1 kg" data-price="17500"><b>Gula 1 kg</b><span>Rp17.500</span></button><button type="button" data-name="Mi instan" data-price="3500"><b>Mi instan</b><span>Rp3.500</span></button><button type="button" data-name="Kopi sachet" data-price="2000"><b>Kopi sachet</b><span>Rp2.000</span></button></div></div><div class="receipt" aria-live="polite"><h2>Struk</h2><ul id="receipt"></ul><p class="sum"><span>Total</span><strong id="total"></strong></p><button type="button" class="btn" id="pay">Bayar</button></div></div>
+        </div></section>
+        <section class="section" id="fitur"><div class="wrap why"><img  src="https://images.unsplash.com/photo-1570688747157-77cd7ac7813b?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=760" srcset="https://images.unsplash.com/photo-1570688747157-77cd7ac7813b?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=380 500w, https://images.unsplash.com/photo-1570688747157-77cd7ac7813b?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=760 1000w" sizes="(max-width: 700px) 100vw, 1000px" alt="Pemilik toko berdiri di antara barang dagangannya" width="1000" height="760"  loading="lazy" >
+<div><h2>Dibuat untuk warung yang buka dari subuh</h2><dl><dt>Stok berkurang sendiri</dt><dd>Setiap barang terjual langsung mengurangi stok, dan Anda diingatkan sebelum habis.</dd><dt>Buku utang yang tidak hilang</dt><dd>Catat siapa berutang berapa, lalu kirim pengingat yang sopan lewat WhatsApp.</dd><dt>Laba harian dalam satu angka</dt><dd>Tutup toko, buka laporan, selesai. Tidak perlu mengerti akuntansi.</dd></dl></div></div></section>
+        <section class="section soft plans" id="harga"><div class="wrap"><div class="head"><h2>Harga</h2></div><div class="scroll"><table><thead><tr><th></th><th>Warung<span>Gratis</span></th><th>Toko<span>Rp49.000/bln</span></th><th>Cabang<span>Rp129.000/bln</span></th></tr></thead><tbody><tr><th scope="row">Kasir dan struk</th><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td></tr><tr><th scope="row">Jumlah barang</th><td>100</td><td>Tanpa batas</td><td>Tanpa batas</td></tr><tr><th scope="row">Buku utang</th><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td></tr><tr><th scope="row">Laporan laba</th><td><span class="muted">Tidak</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td></tr><tr><th scope="row">Pengguna</th><td>1</td><td>3</td><td>15</td></tr><tr><th scope="row">Beberapa cabang</th><td><span class="muted">Tidak</span></td><td><span class="muted">Tidak</span></td><td><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+<span class="sr">Ya</span></td></tr></tbody></table></div></div></section>
+        <section class="section end"><div class="wrap"><h2>Coba besok pagi, sebelum pelanggan pertama datang</h2><button type="button" class="btn btn-white" data-demo-action="Pendaftaran akun siap dikirim.">Buat akun gratis</button></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Lacikas</h3><p>Jalan Contoh Digital No. 11, Bandung</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Bantuan setiap hari</li><li>05.00–22.00</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(022) 555 0199</li><li>bantuan@lacikas.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Lacikas</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const basket = new Map([['Telur 1 kg', { price: 29000, count: 1 }], ['Mi instan', { price: 3500, count: 5 }]]);
+
+        function renderReceipt() {
+            let total = 0;
+            document.getElementById('receipt').replaceChildren(...[...basket].map(function ([name, { price, count }]) {
+                total += price * count;
+                const line = document.createElement('li');
+                const amount = document.createElement('span');
+                amount.textContent = demoRupiah(price * count);
+                line.append(`${count} × ${name}`, amount);
+
+                return line;
+            }));
+            document.getElementById('total').textContent = demoRupiah(total);
+            document.getElementById('pay').disabled = basket.size === 0;
+        }
+
+        document.querySelectorAll('#goods button').forEach((button) => button.addEventListener('click', function () {
+            const item = basket.get(button.dataset.name) || { price: Number(button.dataset.price), count: 0 };
+            item.count++;
+            basket.set(button.dataset.name, item);
+            renderReceipt();
+        }));
+        document.getElementById('pay').addEventListener('click', function () {
+            basket.clear();
+            renderReceipt();
+            showDemoToast('Pembayaran tercatat dan struk baru dibuka.');
+        });
+        renderReceipt();
+    </script>
+
+</body>
+</html>

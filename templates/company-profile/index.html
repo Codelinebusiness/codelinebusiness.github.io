@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Katalog template website profesional dari CODELINE untuk berbagai kebutuhan bisnis">
+    <title>Katalog Template — CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/codeline.css?v=1798359696">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/"  aria-current="page" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20konsultasi%20website."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<main>
+    <section class="page-heading">
+        <div class="container">
+            <span class="section-label">KOLEKSI WEBSITE</span>
+            <h1>Template Website</h1>
+            <p>Temukan desain website profesional yang sesuai dengan kebutuhan Anda</p>
+        </div>
+    </section>
+
+    <div class="container">
+                    <nav class="catalog-filter" aria-label="Kategori template">
+                <a href="https://codelinebusiness.github.io/templates/" >Semua</a>
+                                    <a href="https://codelinebusiness.github.io/templates/company-profile/"  aria-current="page" >Company Profile <span>7</span></a>
+                                    <a href="https://codelinebusiness.github.io/templates/e-commerce/" >E-Commerce <span>1</span></a>
+                                    <a href="https://codelinebusiness.github.io/templates/sekolah-pendidikan/" >Sekolah &amp; Pendidikan <span>1</span></a>
+                                    <a href="https://codelinebusiness.github.io/templates/portfolio-personal/" >Portfolio Personal <span>1</span></a>
+                                    <a href="https://codelinebusiness.github.io/templates/sistem-informasi/" >Sistem Informasi <span>1</span></a>
+                                    <a href="https://codelinebusiness.github.io/templates/landing-page/" >Landing Page <span>5</span></a>
+                            </nav>
+        
+        <section class="catalog" aria-label="Daftar template">
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/travel.jpg" alt="Tampilan Arung Timur" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Arung Timur</h2>
+                        <p class="card-text">Wisata dan open trip dengan jadwal, sisa kursi, dan hitungan biaya rombongan.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Arung%20Timur."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/wisata/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/clinic.jpg" alt="Tampilan Klinik Gigi Geraham" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Klinik Gigi Geraham</h2>
+                        <p class="card-text">Klinik dengan formulir janji temu dan daftar biaya per perawatan.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Klinik%20Gigi%20Geraham."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/klinik/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/property.jpg" alt="Tampilan Lembah Teduh" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Lembah Teduh</h2>
+                        <p class="card-text">Perumahan dengan pilihan tipe rumah dan simulasi cicilan KPR.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Lembah%20Teduh."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/perumahan/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/rental.jpg" alt="Tampilan Lajur Rental" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Lajur Rental</h2>
+                        <p class="card-text">Rental mobil dengan daftar armada dan perkiraan biaya sewa.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Lajur%20Rental."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/rental-mobil/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/villa.jpg" alt="Tampilan Vila Telaga Sawah" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Vila Telaga Sawah</h2>
+                        <p class="card-text">Vila dan penginapan dengan pilihan kamar, tanggal, dan total harga.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Vila%20Telaga%20Sawah."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/vila/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/company.jpg" alt="Tampilan Karsa Bangun" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Karsa Bangun</h2>
+                        <p class="card-text">Kontraktor dengan portofolio proyek dan formulir penawaran.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Karsa%20Bangun."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/company-profile/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="template">
+                    <div class="template-image">
+                                                    <img src="https://codelinebusiness.github.io/images/demos/workshop.jpg" alt="Tampilan Bengkel Poros" loading="lazy">
+                                            </div>
+
+                    <div class="card-body">
+                        <span class="card-label">Company Profile</span>
+                        <h2>Bengkel Poros</h2>
+                        <p class="card-text">Bengkel mobil dengan cek gejala dan kisaran biaya perbaikan.</p>
+                        
+                        <div class="template-actions">
+                            <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20template%20Bengkel%20Poros."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Tanya Harga
+</a>
+                                                            <a href="https://codelinebusiness.github.io/demo/bengkel/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Demo</a>
+                                                    </div>
+                    </div>
+                </article>
+                    </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-columns">
+            <div>
+                <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+                <p>Partner digital Anda untuk membangun website profesional, modern, dan sesuai kebutuhan bisnis.</p>
+            </div>
+
+            <div>
+                <h2>Navigasi</h2>
+                <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+                <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+                <a href="https://codelinebusiness.github.io/#harga">Paket Harga</a>
+                <a href="https://codelinebusiness.github.io/templates/">Katalog Template</a>
+            </div>
+
+            <div>
+                <h2>Hubungi Kami</h2>
+                <a href="https://wa.me/6282249221957" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="mailto:codelinebusiness@gmail.com">codelinebusiness@gmail.com</a>
+                            </div>
+        </div>
+
+        <p class="copyright">© 2026 CODELINE. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        const entering = new IntersectionObserver(function (entries) {
+            entries.filter((entry) => entry.isIntersecting).forEach(function (entry, index) {
+                entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 0.11}s`);
+                entry.target.classList.add('seen');
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+
+        // Setelah benar-benar keluar layar, animasinya disiapkan lagi. Jarak 60px mencegah kedip di tepi layar.
+        const leaving = new IntersectionObserver(function (entries) {
+            entries.filter((entry) => !entry.isIntersecting).forEach((entry) => entry.target.classList.remove('seen'));
+        }, { rootMargin: '60px 0px' });
+
+        document.querySelectorAll('.section-heading, .service, .project, .portfolio-more, .plan, .step, .faq details, .closing-box, .template').forEach(function (element) {
+            element.classList.add('reveal');
+            entering.observe(element);
+            leaving.observe(element);
+        });
+    })();
+</script>
+
+</body>
+</html>

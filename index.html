@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CODELINE menyediakan jasa pembuatan, maintenance, dan custom website profesional untuk bisnis Anda.">
+    <title>CODELINE — Jasa Pembuatan Website Profesional</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/codeline.css?v=1798359696">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20konsultasi%20website."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<main>
+    <section class="hero" id="beranda">
+        <div class="container">
+            <span class="hero-badge">WEB DEVELOPMENT & DIGITAL SOLUTIONS</span>
+
+            <h1>Jasa Pembuatan, Maintenance & Custom <span>Website untuk Bisnis Anda</span></h1>
+
+            <p class="hero-description">Tampil profesional di online tanpa ribet teknis. Siap pakai, responsif di HP, dan dikerjakan cepat</p>
+
+            <div class="hero-actions">
+                <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20konsultasi%20website."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi Gratis via WhatsApp
+</a>
+                <a href="#portofolio" class="button button-secondary">Lihat Contoh Desain</a>
+            </div>
+
+            <p class="hero-note">Solusi website untuk UMKM, perusahaan, organisasi, dan personal</p>
+
+            <div class="showcase">
+    <a href="https://codelinebusiness.github.io/demo/klinik/" class="browser showcase-left" target="_blank" rel="noopener">
+        <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="https://codelinebusiness.github.io/images/demos/clinic.jpg" alt="Buka demo website Klinik Gigi Geraham" width="960" height="600">
+    </a>
+    <a href="https://codelinebusiness.github.io/demo/sekolah/" class="browser showcase-right" target="_blank" rel="noopener">
+        <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="https://codelinebusiness.github.io/images/demos/school.jpg" alt="Buka demo website SMA Harapan Nagari" width="960" height="600">
+    </a>
+    <a href="https://codelinebusiness.github.io/demo/wisata/" class="browser showcase-center" target="_blank" rel="noopener">
+        <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="https://codelinebusiness.github.io/images/demos/travel.jpg" alt="Buka demo website wisata Arung Timur" width="960" height="600">
+    </a>
+    <div class="phone showcase-phone">
+        <img src="https://codelinebusiness.github.io/images/demos/travel-mobile.jpg" alt="Website Arung Timur di HP" width="390" height="760">
+    </div>
+</div>
+        </div>
+    </section>
+
+    <section class="section" id="layanan">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">LAYANAN KAMI</span>
+                <h2>Semua Kebutuhan Website dalam Satu Tempat</h2>
+                <p>Kami membantu membangun, merawat, dan mengembangkan website Anda</p>
+            </div>
+
+            <div class="services">
+                <article class="service">
+                    <svg class="service-art" viewBox="0 0 360 200" aria-hidden="true">
+                        <rect x="60" y="34" width="240" height="190" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <path d="M60 62h240" stroke="#6f97d8" stroke-width="3"/>
+                        <g fill="#6f97d8"><circle cx="77" cy="48" r="4"/><circle cx="91" cy="48" r="4"/><circle cx="105" cy="48" r="4"/></g>
+                        <path d="M82 88h84M82 104h62" stroke="#6f97d8" stroke-width="8" stroke-linecap="round"/>
+                        <rect x="78" y="122" width="64" height="22" rx="6" fill="#3d7dfa"/>
+                        <rect x="188" y="80" width="92" height="66" rx="6" fill="#3b62a6"/>
+                        <path d="M78 164h58v36H78zM151 164h58v36h-58zM224 164h56v36h-56z" fill="#233b63"/>
+                    </svg>
+                    <div class="service-body">
+                        <h3>Pembuatan Website Baru</h3>
+                        <p>Landing page, company profile, dan katalog produk dengan desain profesional</p>
+                    </div>
+                </article>
+
+                <article class="service">
+                    <svg class="service-art" viewBox="0 0 360 200" aria-hidden="true">
+                        <rect x="72" y="32" width="216" height="40" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <rect x="72" y="82" width="216" height="40" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <rect x="72" y="132" width="216" height="40" rx="10" fill="#14233c" stroke="#3d7dfa" stroke-width="3"/>
+                        <path d="M122 52h92M122 102h120M122 152h70" stroke="#3b62a6" stroke-width="8" stroke-linecap="round"/>
+                        <g fill="#3d7dfa"><circle cx="97" cy="52" r="11"/><circle cx="97" cy="102" r="11"/></g>
+                        <path d="M92 52l4 4 7-8M92 102l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M106 152a9 9 0 1 1-3-7m0-6v7h-7" fill="none" stroke="#3d7dfa" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-body">
+                        <h3>Maintenance & Update</h3>
+                        <p>Perbaikan bug, update konten, backup rutin, serta urusan domain dan hosting</p>
+                    </div>
+                </article>
+
+                <article class="service">
+                    <svg class="service-art" viewBox="0 0 360 200" aria-hidden="true">
+                        <path d="M118 66h46v34M118 138h46v-38M196 100h46" fill="none" stroke="#3d7dfa" stroke-width="4"/>
+                        <rect x="52" y="38" width="66" height="56" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <path d="M70 53h30v20H84l-8 8v-8h-6z" fill="#3d7dfa"/>
+                        <rect x="52" y="110" width="66" height="56" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <rect x="67" y="126" width="36" height="24" rx="4" fill="#3b62a6"/><path d="M67 134h36" stroke="#6f97d8" stroke-width="5"/>
+                        <rect x="144" y="72" width="56" height="56" rx="10" fill="#3d7dfa"/>
+                        <path d="M172 88v24M160 100h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="238" y="52" width="76" height="96" rx="10" fill="#14233c" stroke="#6f97d8" stroke-width="3"/>
+                        <path d="M254 74h44M254 90h28" stroke="#3b62a6" stroke-width="8" stroke-linecap="round"/><rect x="250" y="112" width="52" height="20" rx="6" fill="#3d7dfa"/>
+                    </svg>
+                    <div class="service-body">
+                        <h3>Custom Website</h3>
+                        <p>Redesign, integrasi WhatsApp dan pembayaran, atau fitur khusus sesuai kebutuhan bisnis</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="portofolio">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">PORTOFOLIO</span>
+                <h2>Contoh Desain Website</h2>
+                <p>Buka demonya dan coba langsung di HP Anda. Semua usaha di dalamnya fiktif</p>
+            </div>
+
+            <div class="portfolio">
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/wisata/" class="project-image project-image-travel" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/travel.jpg" alt="Buka demo Arung Timur" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/travel-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Wisata &amp; Travel</h3>
+                            <p class="card-text">Paket open trip, jadwal dengan sisa kursi, dan hitungan biaya rombongan.</p>
+                            <a href="https://codelinebusiness.github.io/demo/wisata/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/klinik/" class="project-image project-image-clinic" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/clinic.jpg" alt="Buka demo Klinik Gigi Geraham" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/clinic-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Klinik &amp; Kesehatan</h3>
+                            <p class="card-text">Formulir janji temu, daftar biaya per perawatan, dan panduan pasien baru.</p>
+                            <a href="https://codelinebusiness.github.io/demo/klinik/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/kafe/" class="project-image project-image-cafe" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/cafe.jpg" alt="Buka demo Selasar Kopi" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/cafe-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Kafe &amp; Restoran</h3>
+                            <p class="card-text">Menu berfoto dengan pesanan ambil sendiri, jam buka, dan reservasi.</p>
+                            <a href="https://codelinebusiness.github.io/demo/kafe/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/company-profile/" class="project-image project-image-company" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/company.jpg" alt="Buka demo Karsa Bangun" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/company-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Profil Perusahaan</h3>
+                            <p class="card-text">Profil kontraktor dengan layanan, portofolio proyek, dan formulir penawaran.</p>
+                            <a href="https://codelinebusiness.github.io/demo/company-profile/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/toko-online/" class="project-image project-image-store" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/store.jpg" alt="Buka demo Lungsin" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/store-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Toko Online</h3>
+                            <p class="card-text">Katalog dengan pencarian, filter, urutan harga, dan keranjang belanja.</p>
+                            <a href="https://codelinebusiness.github.io/demo/toko-online/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                                    <article class="project">
+                        <a href="https://codelinebusiness.github.io/demo/sekolah/" class="project-image project-image-school" target="_blank" rel="noopener">
+                            <span class="browser">
+                                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <img src="https://codelinebusiness.github.io/images/demos/school.jpg" alt="Buka demo SMA Harapan Nagari" width="960" height="600" loading="lazy">
+                            </span>
+                            <span class="phone">
+                                <img src="https://codelinebusiness.github.io/images/demos/school-mobile.jpg" alt="" width="390" height="760" loading="lazy">
+                            </span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-label">Proyek konsep</span>
+                            <h3>Website Sekolah</h3>
+                            <p class="card-text">Pengumuman, berita, agenda, fasilitas, dan pendaftaran murid baru.</p>
+                            <a href="https://codelinebusiness.github.io/demo/sekolah/" class="button button-secondary button-small" target="_blank" rel="noopener">Lihat Live Demo</a>
+                        </div>
+                    </article>
+                            </div>
+
+            <p class="portfolio-more"><a href="https://codelinebusiness.github.io/templates/" class="button button-primary">Lihat Semua Template</a></p>
+        </div>
+    </section>
+
+    <section class="section section-glow" id="harga">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">PAKET LAYANAN</span>
+                <h2>Pilihan Paket Website</h2>
+                <p>Harga dan kebutuhan pengerjaan dapat disesuaikan dengan skala bisnis Anda</p>
+            </div>
+
+            <div class="pricing">
+                <article class="plan">
+                    <h3>Starter</h3>
+                    <p>Untuk personal dan bisnis kecil yang ingin mulai online</p>
+                    <div class="price">
+            <small>Mulai dari</small> Rp500.000
+    </div>
+                    <ul>
+                        <li>Website landing page</li>
+                        <li>Gratis alamat website (subdomain)</li>
+                        <li>Desain mobile-friendly</li>
+                        <li>2x revisi</li>
+                        <li>Integrasi WhatsApp</li>
+                        <li>Optimasi dasar SEO</li>
+                    </ul>
+                    <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20paket%20Starter."
+    target="_blank"
+    rel="noopener"
+    class="button button-secondary button-block"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi Paket Starter
+</a>
+                </article>
+
+                <article class="plan plan-featured">
+                    <h3>Business</h3>
+                    <p>Untuk bisnis yang membutuhkan website lebih lengkap</p>
+                    <div class="price">
+            <small>Mulai dari</small> Rp3.000.000
+    </div>
+                    <ul>
+                        <li>Website company profile</li>
+                        <li>Halaman lebih lengkap</li>
+                        <li>Gratis domain .com/.id tahun pertama</li>
+                        <li>Desain mobile-friendly</li>
+                        <li>2x revisi</li>
+                        <li>Integrasi WhatsApp</li>
+                        <li>Optimasi dasar SEO</li>
+                    </ul>
+                    <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20paket%20Business."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-block"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi Paket Business
+</a>
+                </article>
+
+                <article class="plan">
+                    <h3>Custom</h3>
+                    <p>Untuk kebutuhan sistem dan fitur khusus</p>
+                    <div class="price">
+            Sesuai Kebutuhan
+    </div>
+                    <ul>
+                        <li>Fitur sesuai permintaan</li>
+                        <li>Desain dan alur khusus</li>
+                        <li>Integrasi sistem</li>
+                        <li>Konsultasi teknis</li>
+                    </ul>
+                    <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20tertarik%20dengan%20paket%20Custom."
+    target="_blank"
+    rel="noopener"
+    class="button button-secondary button-block"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi Paket Custom
+</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="cara-kerja">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">CARA KERJA</span>
+                <h2>Proses Mudah, Hasil Profesional</h2>
+                <p>Empat langkah sederhana untuk mewujudkan website impian Anda</p>
+            </div>
+
+            <ol class="steps">
+                <li class="step">
+                    <div class="step-top" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>
+                        <span>1</span>
+                    </div>
+                    <h3>Diskusi & Brief</h3>
+                    <p>Ceritakan kebutuhan bisnis dan website yang Anda inginkan</p>
+                </li>
+                <li class="step">
+                    <div class="step-top" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                        <span>2</span>
+                    </div>
+                    <h3>DP & Pengerjaan</h3>
+                    <p>Setelah DP, kami mulai mendesain dan membangun website</p>
+                </li>
+                <li class="step">
+                    <div class="step-top" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11l2 2 4-4"/></svg>
+                        <span>3</span>
+                    </div>
+                    <h3>Review & Revisi</h3>
+                    <p>Periksa hasilnya dan sampaikan bagian yang perlu disesuaikan</p>
+                </li>
+                <li class="step">
+                    <div class="step-top" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+                        <span>4</span>
+                    </div>
+                    <h3>Website Live!</h3>
+                    <p>Website online, serah terima, dan tetap kami dampingi</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">FAQ</span>
+                <h2>Pertanyaan yang Sering Diajukan</h2>
+                <p>Beberapa hal yang perlu Anda ketahui sebelum membuat website</p>
+            </div>
+
+            <div class="faq">
+                <details>
+                    <summary>Berapa lama proses pembuatan website?</summary>
+                    <p>Waktu pengerjaan bergantung pada jenis website, jumlah halaman, dan kompleksitas fitur. Estimasi akan disampaikan setelah kebutuhan dibahas</p>
+                </details>
+                <details>
+                    <summary>Apakah harga sudah termasuk domain dan hosting?</summary>
+                    <p>Paket Starter memakai alamat subdomain gratis, misalnya namabisnis.layananhosting.app. Paket Business termasuk domain .com atau .id untuk tahun pertama. Biaya hosting dan perpanjangan domain kami jelaskan sebelum pengerjaan dimulai</p>
+                </details>
+                <details>
+                    <summary>Bagaimana jika saya belum memiliki foto dan tulisan?</summary>
+                    <p>Kami dapat membantu memberikan arahan mengenai materi yang dibutuhkan. Ketersediaan layanan pembuatan konten dapat dibicarakan saat konsultasi</p>
+                </details>
+                <details>
+                    <summary>Bagaimana sistem pembayarannya?</summary>
+                    <p>Sistem pembayaran dilakukan berdasarkan kesepakatan sebelum pengerjaan, termasuk ketentuan uang muka dan pelunasan</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing" id="kontak">
+        <div class="container">
+            <div class="closing-box">
+                <h2>Siap Punya Website yang Bikin Bisnis Makin Dipercaya?</h2>
+                <p>Diskusikan kebutuhan website Anda bersama tim CODELINE</p>
+                <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20konsultasi%20website."
+    target="_blank"
+    rel="noopener"
+    class="button button-light"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Hubungi CODELINE via WhatsApp
+</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-columns">
+            <div>
+                <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+                <p>Partner digital Anda untuk membangun website profesional, modern, dan sesuai kebutuhan bisnis.</p>
+            </div>
+
+            <div>
+                <h2>Navigasi</h2>
+                <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+                <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+                <a href="https://codelinebusiness.github.io/#harga">Paket Harga</a>
+                <a href="https://codelinebusiness.github.io/templates/">Katalog Template</a>
+            </div>
+
+            <div>
+                <h2>Hubungi Kami</h2>
+                <a href="https://wa.me/6282249221957" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="mailto:codelinebusiness@gmail.com">codelinebusiness@gmail.com</a>
+                            </div>
+        </div>
+
+        <p class="copyright">© 2026 CODELINE. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        const entering = new IntersectionObserver(function (entries) {
+            entries.filter((entry) => entry.isIntersecting).forEach(function (entry, index) {
+                entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 0.11}s`);
+                entry.target.classList.add('seen');
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+
+        // Setelah benar-benar keluar layar, animasinya disiapkan lagi. Jarak 60px mencegah kedip di tepi layar.
+        const leaving = new IntersectionObserver(function (entries) {
+            entries.filter((entry) => !entry.isIntersecting).forEach((entry) => entry.target.classList.remove('seen'));
+        }, { rootMargin: '60px 0px' });
+
+        document.querySelectorAll('.section-heading, .service, .project, .portfolio-more, .plan, .step, .faq details, .closing-box, .template').forEach(function (element) {
+            element.classList.add('reveal');
+            entering.observe(element);
+            leaving.observe(element);
+        });
+    })();
+</script>
+
+</body>
+</html>

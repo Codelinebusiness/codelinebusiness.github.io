@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Vila Telaga Sawah — Demo CODELINE</title>
+    <link rel="icon" href="https://codelinebusiness.github.io/images/logo/codeline.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bitter:400,500|karla:400,500,700|schibsted-grotesk:400,500,700,800&display=swap">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/demo.css?v=1798292233">
+    <link rel="stylesheet" href="https://codelinebusiness.github.io/css/site-header.css?v=1798292277">
+    <style>
+        :root { --font: Karla, 'Segoe UI', sans-serif; --head: Bitter, Georgia, serif; --brand: #2f4a45; --brand-dark: #20342f; --accent: #2f4a45; --accent-dark: #20342f; --ink: #26302d; --muted: #66716d; --line: #d5dcd8; --soft: #e9eeeb; --radius: 2px; --footer: #20342f; }
+        body { font-size: 17px; }
+        h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; }
+        .dh-logo { font-weight: 500; }
+        .hero { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px; padding: 16px; }
+        .hero > div { display: flex; flex-direction: column; justify-content: space-between; padding: 40px 34px; background: var(--brand); color: #fff; }
+        .hero h1 { font-size: clamp(34px, 3.900vw, 56px); line-height: 1.12; }
+        .hero p { margin-top: 18px; color: #d5e0dc; }
+        .hero > img { height: 640px; }
+        .search { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.2fr auto; gap: 18px; align-items: end; padding: 28px 0; border-bottom: 1px solid var(--line); }
+        .search .sum { display: block; }
+        .search .sum span { display: block; color: var(--muted); font-size: 15px; }
+        .search .sum strong { font: 500 25px/1.3 var(--head); }
+        .quiet { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .quiet h2 { font-size: clamp(29px, 3.600vw, 46px); line-height: 1.18; }
+        .quiet p { margin-top: 18px; color: var(--muted); }
+        .quiet img { width: 100%; height: 480px; object-fit: cover; }
+        .room { display: grid; grid-template-columns: 1.7fr 1fr; gap: 44px; align-items: center; }
+        .room + .room { margin-top: 56px; }
+        .room img { width: 100%; height: 420px; object-fit: cover; }
+        .room h3 { font-size: 34px; }
+        .room p { margin: 8px 0 16px; color: var(--muted); }
+        .room strong { font: 500 23px var(--head); }
+        .room .btn { display: flex; width: fit-content; margin-top: 18px; }
+        .included { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; }
+        .included h2 { font-size: 34px; }
+        .included ul { columns: 2; column-gap: 50px; }
+        .included li { padding: 12px 0; border-bottom: 1px solid #c4cfca; break-inside: avoid; }
+        @media (max-width: 900px) { .hero, .quiet, .room, .included { grid-template-columns: 1fr; gap: 22px; } .hero { gap: 10px; padding: 10px; } .hero > img { height: 360px; order: -1; } .hero > div { gap: 24px; padding: 30px 24px; } .search { grid-template-columns: repeat(2, minmax(0, 1fr)); } .search .btn, .search .wide { grid-column: 1 / -1; } .quiet img, .room img { height: 270px; } }
+        @media (max-width: 520px) { .included ul { columns: 1; } }
+    </style>
+</head>
+<body>
+
+<header class="site-header site-header-demo">
+    <div class="container">
+        <a href="https://codelinebusiness.github.io/" class="codeline-logo">
+    <img src="https://codelinebusiness.github.io/images/logo/codeline.svg" alt="" width="38" height="38">
+    <span class="codeline-logo-text">CODE<span>LINE</span></span>
+</a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+            <a href="https://codelinebusiness.github.io/#layanan">Layanan</a>
+            <a href="https://codelinebusiness.github.io/#portofolio">Portofolio</a>
+            <a href="https://codelinebusiness.github.io/#harga">Harga</a>
+            <a href="https://codelinebusiness.github.io/#cara-kerja">Cara Kerja</a>
+            <a href="https://codelinebusiness.github.io/#faq">FAQ</a>
+            <a href="https://codelinebusiness.github.io/templates/" >Template</a>
+        </nav>
+
+        <a
+    href="https://wa.me/6282249221957?text=Halo%20CODELINE%2C%20saya%20ingin%20website%20seperti%20contoh%20Vila%20Telaga%20Sawah."
+    target="_blank"
+    rel="noopener"
+    class="button button-primary button-small"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 20.8l1.3-4.6a8.9 8.9 0 1 1 3.4 3.3z"/>
+        <path d="M8.9 8.2c-.6 3.6 3.2 7.4 6.8 6.8l.6-1.8-2.2-1.1-.9 1c-1-.4-1.9-1.300-2.300-2.300l1-.9-1.100-2.200z" stroke-width="1.6"/>
+    </svg>
+    Konsultasi
+</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu(open) {
+            navLinks.classList.toggle('show', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
+        menuToggle.addEventListener('click', function () {
+            toggleMenu(!navLinks.classList.contains('show'));
+        });
+
+        navLinks.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
+    })();
+</script>
+
+<div class="demo-toast" id="demoToast" role="status"></div>
+
+<style>
+    html { scroll-behavior: smooth; }
+    .demo-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: 90%; padding: 14px 20px; border-radius: 12px; background: #0b1220; color: #fff; font: 600 15px/1.45 'Segoe UI', Arial, sans-serif; box-shadow: 0 12px 34px rgba(4, 10, 24, .38); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .demo-toast { transition: none; }
+    }
+</style>
+
+<script>
+    let demoToastTimer;
+
+    function showDemoToast(message) {
+        const toast = document.getElementById('demoToast');
+        toast.textContent = `${message} Ini hanya demo, jadi tidak ada yang dikirim.`;
+        toast.classList.add('show');
+        clearTimeout(demoToastTimer);
+        demoToastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-demo-action]');
+
+        if (button) {
+            showDemoToast(button.dataset.demoAction);
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.dataset.demoForm) {
+            event.preventDefault();
+            showDemoToast(event.target.dataset.demoForm);
+        }
+    });
+</script>
+
+<header class="dh">
+    <div class="wrap">
+        <a href="#beranda" class="dh-logo">Telaga Sawah</a>
+        <nav class="dh-nav" id="menu" aria-label="Menu utama">
+                            <a href="#kamar">Kamar</a>
+                            <a href="#termasuk">Yang termasuk</a>
+                            <a href="#kontak">Lokasi</a>
+                    </nav>
+                    <a href="#pesan" class="btn btn-accent dh-cta">Cek tanggal</a>
+                <button type="button" class="menu-button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+</header>
+    <main>
+        <section class="hero" id="beranda"><div><div><h1>Menginap di antara sawah dan suara air</h1><p>Delapan kamar di Ubud, sepuluh menit berjalan kaki dari jalan raya terdekat.</p></div><a href="#kamar" class="btn btn-white">Lihat kamar</a></div><img class="fit" src="https://images.unsplash.com/photo-1675657144361-98ae33e6b6f9?auto=format&amp;fit=crop&amp;q=75&amp;w=1400&amp;h=1000" srcset="https://images.unsplash.com/photo-1675657144361-98ae33e6b6f9?auto=format&amp;fit=crop&amp;q=75&amp;w=700&amp;h=500 700w, https://images.unsplash.com/photo-1675657144361-98ae33e6b6f9?auto=format&amp;fit=crop&amp;q=75&amp;w=1400&amp;h=1000 1400w" sizes="(max-width: 700px) 100vw, 1400px" alt="Teras vila dengan kolam menghadap sawah" width="1400" height="1000" >
+</section>
+        <form class="wrap search" id="pesan" data-demo-form="Permintaan menginap siap dikirim."><div class="field"><label for="arrive">Datang</label><input type="date" id="arrive" required></div><div class="field"><label for="leave">Pulang</label><input type="date" id="leave" required></div><div class="field wide"><label for="room">Kamar</label><select id="room"><option value="1250000">Kamar Kebun</option><option value="2650000">Vila Kolam</option><option value="3900000">Rumah Alang</option></select></div><p class="sum wide" aria-live="polite"><span id="nights"></span><strong id="total"></strong></p><button class="btn">Pesan</button></form>
+        <section class="section"><div class="wrap quiet"><div><h2>Tidak ada televisi. Ada hammock, buku, dan sarapan yang boleh telat.</h2><p>Kami membatasi delapan kamar supaya pagi tetap sepi. Sarapan dimasak saat Anda bangun, bukan saat jam menunjukkan pukul tujuh.</p></div><img  src="https://images.unsplash.com/photo-1720161263981-84281892ee4b?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=760" srcset="https://images.unsplash.com/photo-1720161263981-84281892ee4b?auto=format&amp;fit=crop&amp;q=75&amp;w=450&amp;h=380 450w, https://images.unsplash.com/photo-1720161263981-84281892ee4b?auto=format&amp;fit=crop&amp;q=75&amp;w=900&amp;h=760 900w" sizes="(max-width: 700px) 100vw, 900px" alt="Sudut duduk rotan di tepi kolam" width="900" height="760"  loading="lazy" >
+</div></section>
+        <section class="section" id="kamar" style="padding-top: 0"><div class="wrap"><article class="room"><img  src="https://images.unsplash.com/photo-1668957065532-5770d193d501?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680" srcset="https://images.unsplash.com/photo-1668957065532-5770d193d501?auto=format&amp;fit=crop&amp;q=75&amp;w=550&amp;h=340 550w, https://images.unsplash.com/photo-1668957065532-5770d193d501?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680 1100w" sizes="(max-width: 700px) 100vw, 1100px" alt="Kamar Kebun" width="1100" height="680"  loading="lazy" >
+<div><h3>Kamar Kebun</h3><p>Bale di tepi kolam ikan, kamar mandi terbuka, dan taman sendiri.</p><strong>Rp1.250.000</strong> <span class="muted">per malam, 2 tamu</span><button type="button" class="btn btn-outline" data-room="1250000">Pilih kamar ini</button></div></article><article class="room"><img  src="https://images.unsplash.com/photo-1692736933760-8a8a9b8c1b6f?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680" srcset="https://images.unsplash.com/photo-1692736933760-8a8a9b8c1b6f?auto=format&amp;fit=crop&amp;q=75&amp;w=550&amp;h=340 550w, https://images.unsplash.com/photo-1692736933760-8a8a9b8c1b6f?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680 1100w" sizes="(max-width: 700px) 100vw, 1100px" alt="Vila Kolam" width="1100" height="680"  loading="lazy" >
+<div><h3>Vila Kolam</h3><p>Dua kamar, dapur kecil, dan kolam renang pribadi 7 meter.</p><strong>Rp2.650.000</strong> <span class="muted">per malam, 4 tamu</span><button type="button" class="btn btn-outline" data-room="2650000">Pilih kamar ini</button></div></article><article class="room"><img  src="https://images.unsplash.com/photo-1694967832949-09984640b143?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680" srcset="https://images.unsplash.com/photo-1694967832949-09984640b143?auto=format&amp;fit=crop&amp;q=75&amp;w=550&amp;h=340 550w, https://images.unsplash.com/photo-1694967832949-09984640b143?auto=format&amp;fit=crop&amp;q=75&amp;w=1100&amp;h=680 1100w" sizes="(max-width: 700px) 100vw, 1100px" alt="Rumah Alang" width="1100" height="680"  loading="lazy" >
+<div><h3>Rumah Alang</h3><p>Rumah atap alang-alang dengan tiga kamar dan kolam menghadap kebun.</p><strong>Rp3.900.000</strong> <span class="muted">per malam, 6 tamu</span><button type="button" class="btn btn-outline" data-room="3900000">Pilih kamar ini</button></div></article></div></section>
+        <section class="section soft" id="termasuk"><div class="wrap included"><h2>Sudah termasuk</h2><ul><li>Sarapan yang dimasak saat dipesan</li><li>Sepeda untuk keliling desa</li><li>Jemputan dari pusat Ubud</li><li>Kelas memasak setiap Kamis</li><li>Air minum isi ulang</li><li>Wifi di kamar dan perpustakaan</li></ul></div></section>
+    </main>
+    <footer class="footer" id="kontak">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div><h3>Vila Telaga Sawah</h3><p>Jalan Contoh Subak No. 3, Ubud, Bali</p></div>
+            <div><h3>Halaman</h3><ul><li><a href="#kamar">Kamar</a></li><li><a href="#pesan">Pesan</a></li></ul></div>
+            <div><h3>Jam buka</h3><ul><li>Check-in 14.00</li><li>Check-out 11.00</li></ul></div>
+            <div><h3>Kontak</h3><ul><li>(0361) 555 0172</li><li>menginap@telagasawah.example</li></ul></div>
+        </div>
+        <div class="footer-end"><span>© 2026 Vila Telaga Sawah</span><span>Foto: Unsplash</span></div>
+    </div>
+</footer>
+
+<p class="demo-note">Contoh desain dari CODELINE. Usaha di halaman ini fiktif.</p>
+
+<script>
+    const demoRupiah = (amount) => 'Rp' + Math.round(amount).toLocaleString('id-ID');
+
+    function demoChoice(id, onChange) {
+        const buttons = document.querySelectorAll(`#${id} button`);
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                buttons.forEach((other) => other.setAttribute('aria-pressed', other === button));
+                onChange(button.dataset);
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(function (toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', menu.classList.toggle('open'));
+        });
+
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                menu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+</script>
+
+<script>
+        const [arrive, leave, room] = ['arrive', 'leave', 'room'].map((id) => document.getElementById(id));
+        const isoDate = (date) => date.toLocaleDateString('sv-SE');
+        const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+        const parse = (value) => new Date(`${value}T00:00:00`);
+
+        function calculate() {
+            if (!arrive.value) {
+                return;
+            }
+
+            leave.min = isoDate(addDays(parse(arrive.value), 1));
+
+            if (!leave.value || leave.value < leave.min) {
+                leave.value = leave.min;
+            }
+
+            const nights = Math.round((parse(leave.value) - parse(arrive.value)) / 86400000);
+            document.getElementById('nights').textContent = `${nights} malam`;
+            document.getElementById('total').textContent = demoRupiah(nights * room.value);
+        }
+
+        arrive.min = isoDate(new Date());
+        arrive.value = isoDate(addDays(new Date(), 14));
+        leave.value = isoDate(addDays(new Date(), 16));
+        [arrive, leave, room].forEach((field) => field.addEventListener('change', calculate));
+        document.querySelectorAll('[data-room]').forEach((button) => button.addEventListener('click', function () {
+            room.value = button.dataset.room;
+            calculate();
+            document.getElementById('pesan').scrollIntoView();
+        }));
+        calculate();
+    </script>
+
+</body>
+</html>
